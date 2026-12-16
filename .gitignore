@@ -1,1 +1,6 @@
 /application/01-jobs-scheduler-service/node_modules
+
+/terraform/.terraform*
+/terraform/terraform*
+
+/terraform/*.tfvars

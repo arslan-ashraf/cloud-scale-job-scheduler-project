@@ -14,7 +14,7 @@ locals {
   }
 }
 
-
+# local.public_subnets looks as following after being populated:
 # public_subnets = {
 #   subnet_a = {
 #     cidr_block = "10.0.1.0/24"
