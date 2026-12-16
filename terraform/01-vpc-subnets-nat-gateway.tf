@@ -1,5 +1,5 @@
 module "vpc_network_module" {
-  source = "./module"
+  source = "./module/network"
 
   vpc_config = {
     cidr_block = "10.0.0.0/16"
