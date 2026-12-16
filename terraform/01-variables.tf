@@ -35,10 +35,9 @@ variable "ec2_nat_instance_config" {
   type = map(object({
     instance_type          = string
     ami                    = optional(string)
-    subnet_name            = optional(string, "private_subnet")
     key_name               = optional(string)
-    vpc_security_group_ids = optional(list(string), [])
     associate_public_ip    = optional(bool, false)
+    vpc_security_group_ids = optional(list(string), [])
   }))
 
   validation {
