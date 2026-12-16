@@ -1,7 +1,7 @@
 variable "vpc_config" {
   type = object({
     cidr_block = string
-    name = string
+    name       = string
   })
 
   # ensures VPC CIDR block is valid with range between 16 and 24 bits
@@ -18,6 +18,8 @@ variable "vpc_config" {
 variable "subnet_config" {
   type = map(object({
     cidr_block = string
+    public     = bool
+    AZ         = string
   }))
 
   # ensures all provided CIDR blocks are valid
@@ -48,5 +50,20 @@ variable "ec2_instance_config" {
       for config in values(var.ec2_instance_config) : contains(["ubuntu", "debian"], config.ami)
     ])
     error_message = "Only \"ubuntu\" and \"debian\" AMIs are allowed."
+  }
+}
+
+variable "nat_instance_count" {
+  description = "Number of EC2 NAT instances to create (0 to 4)"
+  type        = number
+  default     = 0
+
+  validation {
+    condition = (
+      var.nat_instance_count >= 0 &&
+      var.nat_instance_count <= 4 &&
+      floor(var.nat_instance_count) == var.nat_instance_count
+    )
+    error_message = "The nat_instance_count must be a whole number between 0 and 4."
   }
 }
