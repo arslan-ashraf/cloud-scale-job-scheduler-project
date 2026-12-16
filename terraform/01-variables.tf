@@ -31,12 +31,20 @@ variable "subnet_config" {
   }
 }
 
-variable "ec2_instance_config" {
+variable "ec2_nat_instance_config" {
   type = map(object({
-    instance_type = string
-    ami           = string
-    subnet_name   = optional(string, "private_subnet")
+    instance_type          = string
+    ami                    = optional(string)
+    subnet_name            = optional(string, "private_subnet")
+    key_name               = optional(string)
+    vpc_security_group_ids = optional(list(string), [])
+    associate_public_ip    = optional(bool, false)
   }))
+
+  validation {
+    condition     = length(var.ec2_nat_instance_config) <= 4
+    error_message = "You can define a maximum of 4 EC2 NAT instances."
+  }
 
   validation {
     condition = alltrue([

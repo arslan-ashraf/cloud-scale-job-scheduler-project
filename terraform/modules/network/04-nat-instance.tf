@@ -26,7 +26,7 @@ resource "aws_eip" "NAT_elastic_IP" {
   tags   = { Name = "NAT_elastic_IP" }
 }
 
-resource "aws_eip_association" "nat" {
+resource "aws_eip_association" "nat_ip_ec2_attach" {
   allocation_id = aws_eip.NAT_elastic_IP.id
   instance_id   = aws_instance.nat_instance.id
 }
