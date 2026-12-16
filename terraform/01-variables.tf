@@ -4,10 +4,14 @@ variable "vpc_config" {
     name = string
   })
 
-  # ensures provided CIDR block is valid
+  # ensures VPC CIDR block is valid with range between 16 and 24 bits
   validation {
-    condition = alltrue(can(cidrnetmask(config.cidr_block)))
-    error_message = "CIDR Error: The privded CIDR block is invalid."
+    condition = (
+      can(cidrnetmask(var.vpc_config.cidr_block)) &&
+      tonumber(split("/", var.vpc_cidr)[1]) >= 16 &&
+      tonumber(split("/", var.vpc_cidr)[1]) <= 24
+    )
+    error_message = "The vpc_cidr must be a valid IPv4 CIDR block with a netmask between /16 and /24."
   }
 }
 
