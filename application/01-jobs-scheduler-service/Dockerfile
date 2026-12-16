@@ -4,7 +4,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 
-# Install only runtime dependencies in the production image.
+# Install only runtime dependencies in the production image
 FROM base AS production-deps
 COPY package.json ./
 RUN npm install --omit=dev --no-audit --no-fund \
