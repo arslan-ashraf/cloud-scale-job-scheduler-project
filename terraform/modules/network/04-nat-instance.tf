@@ -39,7 +39,7 @@ resource "aws_instance" "nat_instance" {
     aws_security_group.security_group_for_NAT_instance.id
   ]
 
-  tags = { Name = "NAT-Instance", AMI = "ubuntu-ami" }
+  tags = { Name = each.key, AMI = "ubuntu-ami" }
 }
 
 resource "aws_eip" "NAT_elastic_IP" {
@@ -47,7 +47,7 @@ resource "aws_eip" "NAT_elastic_IP" {
   domain     = "vpc"
   instance   = each.value.id
   depends_on = [aws_internet_gateway.igw_for_main_vpc]
-  tags       = { Name = "${each.key}-NAT-eip" }
+  tags       = { Name = "${each.key}_elastic_IP" }
 }
 
 resource "aws_key_pair" "public_SSH_key" {

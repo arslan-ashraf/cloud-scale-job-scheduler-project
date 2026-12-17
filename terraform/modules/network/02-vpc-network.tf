@@ -14,17 +14,24 @@ locals {
   }
 }
 
-# local.public_subnets looks as following after being populated:
+# local.public_subnets pulls out exactly as listed in *.tfvars files,
+# it looks as following after being populated:
 # public_subnets = {
-#   subnet_a = {
-#     cidr_block = "10.0.1.0/24"
-#     public     = true
-#     AZ         = "us-east-1a"
+#   public_subnet_a = {
+#     cidr_block                      = "10.0.1.0/24"
+#     public                          = true
+#     AZ                              = "us-east-1a"
+#     contains_NAT_instance           = true
+#     contains_external_load_balancer = true
+#     contains_internal_load_balancer = false
 #   }
-#   subnet_c = {
-#     cidr_block = "10.0.3.0/24"
-#     public     = true
-#     AZ         = "us-east-1c"
+#   public_subnet_c = {
+#     cidr_block                      = "10.0.3.0/24"
+#     public                          = true
+#     AZ                              = "us-east-1c"
+#     contains_NAT_instance           = false
+#     contains_external_load_balancer = true
+#     contains_internal_load_balancer = false
 #   }
 # }
 

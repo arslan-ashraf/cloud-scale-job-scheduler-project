@@ -4,21 +4,20 @@ vpc_config = {
 }
 
 subnet_config = {
-  # subnets a and b are private for hosting EKS worker nodes
-  private_subnet_a = {
+  # for hosting EKS worker nodes
+  private_subnet_1 = {
     cidr_block = "10.0.0.0/24"
     public     = false
     AZ         = "us-east-1a"
   }
-  private_subnet_b = {
+  private_subnet_2 = {
     cidr_block = "10.0.1.0/24"
     public     = false
     AZ         = "us-east-1b"
   }
 
-  # subnet c is public, it is for hosting public facing resources
-  # such as Load Balancers and NAT Gateways/Instances
-  public_subnet_c = {
+  # for hosting public facing resources such as Load Balancers and NAT Gateways/Instances
+  public_subnet_1 = {
     cidr_block                      = "10.0.10.0/24"
     AZ                              = "us-east-1a"
     public                          = true
@@ -27,9 +26,9 @@ subnet_config = {
     contains_internal_load_balancer = false
   }
 
-  # subnet d is public, it is for hosting public facing resources
-  # such as Load Balancers which require at least two AZs
-  public_subnet_d = {
+  # for hosting public facing resources such as Load Balancers which
+  # require at least two AZs
+  public_subnet_2 = {
     cidr_block                      = "10.0.11.0/24"
     AZ                              = "us-east-1b"
     public                          = true

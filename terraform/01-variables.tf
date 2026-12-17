@@ -17,9 +17,12 @@ variable "vpc_config" {
 
 variable "subnet_config" {
   type = map(object({
-    cidr_block = string
-    public     = bool
-    AZ         = string
+    AZ                              = string
+    cidr_block                      = string
+    public                          = optional(bool, false)
+    contains_NAT_instance           = optional(bool, false)
+    contains_external_load_balancer = optional(bool, false)
+    contains_internal_load_balancer = optional(bool, false)
   }))
 
   # ensures all provided CIDR blocks are valid
@@ -57,9 +60,9 @@ variable "ec2_nat_instance_config" {
 
   validation {
     condition = alltrue([
-      for config in values(var.ec2_instance_config) : contains(["t2.nano"], config.instance_type)
+      for config in values(var.ec2_instance_config) : contains(["t2.nano", "t3.nano", "t3a.medium"], config.instance_type)
     ])
-    error_message = "Only t2.nano instances are allowed."
+    error_message = "Only t2.nano, t3.nano, t3a.medium instances are allowed."
   }
 
   validation {
@@ -73,7 +76,6 @@ variable "ec2_nat_instance_config" {
 variable "nat_instance_count" {
   description = "Number of EC2 NAT instances to create (0 to 4)"
   type        = number
-  default     = 0
 
   validation {
     condition = (
