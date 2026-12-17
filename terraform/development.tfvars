@@ -46,3 +46,5 @@ ec2_nat_instance_config = {
     subnet_index      = 0
   }
 }
+
+nat_instance_count = 1

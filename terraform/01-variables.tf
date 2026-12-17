@@ -34,6 +34,20 @@ variable "subnet_config" {
   }
 }
 
+variable "nat_instance_count" {
+  description = "Number of EC2 NAT instances to create (0 to 4)"
+  type        = number
+
+  validation {
+    condition = (
+      var.nat_instance_count >= 0 &&
+      var.nat_instance_count <= 4 &&
+      floor(var.nat_instance_count) == var.nat_instance_count
+    )
+    error_message = "The nat_instance_count must be a whole number between 0 and 4."
+  }
+}
+
 variable "ec2_nat_instance_config" {
   type = map(object({
     instance_type          = string
@@ -70,19 +84,5 @@ variable "ec2_nat_instance_config" {
       for config in values(var.ec2_instance_config) : contains(["ubuntu", "debian"], config.ami)
     ])
     error_message = "Only \"ubuntu\" and \"debian\" AMIs are allowed."
-  }
-}
-
-variable "nat_instance_count" {
-  description = "Number of EC2 NAT instances to create (0 to 4)"
-  type        = number
-
-  validation {
-    condition = (
-      var.nat_instance_count >= 0 &&
-      var.nat_instance_count <= 4 &&
-      floor(var.nat_instance_count) == var.nat_instance_count
-    )
-    error_message = "The nat_instance_count must be a whole number between 0 and 4."
   }
 }
