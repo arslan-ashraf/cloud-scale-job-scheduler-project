@@ -7,7 +7,7 @@ Example usage:
 ```
 # name can be anything, here we choose my_network_module
 module "vpc_network_module" {
-  source = "./module"
+  source = "./modules/network"
 
   vpc_config = {
     cidr_block = "10.0.0.0/16"
@@ -44,6 +44,8 @@ module "vpc_network_module" {
     }
 
   }
+
+  nat_instance_count = 1
 
   ec2_nat_instance_config = {
     instance_type     = "t3a.medium"

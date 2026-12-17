@@ -18,14 +18,25 @@ data "aws_ami" "ubuntu_ami" {
 
 }
 
+
+# pulls out after subnets are created so the subnet's ID can be 
+# extracted for the ec2 instance
+locals {
+  public_subnets_list = [
+    for subnet_name, subnet in aws_subnet.subnets_in_main_vpc : subnet
+    if strcontains(subnet_name, "public")
+  ]
+}
+
 resource "aws_instance" "nat_instance" {
   for_each          = var.ec2_nat_instance_config
   availability_zone = each.value.availability_zone
   instance_type     = each.value.instance_type
   ami               = data.aws_ami.ubuntu_ami
+
   # element() uses modulo wrap-around (index % length(list)) which prevents
-  # out-of-bounds crashes if you create 4 instances in only 2 subnets
-  subnet_id                   = element(aws_subnet.subnets_in_main_vpc[*].id, each.value.subnet_index)
+  # out-of-bounds crashes if you create more instances than subnets
+  subnet_id                   = element(local.public_subnets_list[*].id, each.value.subnet_index)
   associate_public_ip_address = true
   key_name                    = aws_key_pair.public_SSH_key.key_name
   user_data                   = file("${path.module}/nat_instance_user_data.sh")
@@ -38,6 +49,8 @@ resource "aws_instance" "nat_instance" {
   vpc_security_group_ids = [
     aws_security_group.security_group_for_NAT_instance.id
   ]
+
+  depends_on = [aws_subnet.subnets_in_main_vpc]
 
   tags = { Name = each.key, AMI = "ubuntu-ami" }
 }

@@ -68,6 +68,8 @@ variable "ec2_nat_instance_config" {
     vpc_security_group_ids = optional(list(string), [])
   }))
 
+  default = {}
+
   validation {
     condition     = length(var.ec2_nat_instance_config) <= 4
     error_message = "You can define a maximum of 4 EC2 NAT instances."

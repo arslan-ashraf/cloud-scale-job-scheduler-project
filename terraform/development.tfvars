@@ -39,6 +39,8 @@ subnet_config = {
 
 }
 
+nat_instance_count = 1
+
 ec2_nat_instance_config = {
   nat_instance_1 = {
     instance_type     = "t3a.medium"
@@ -46,5 +48,3 @@ ec2_nat_instance_config = {
     subnet_index      = 0
   }
 }
-
-nat_instance_count = 1
