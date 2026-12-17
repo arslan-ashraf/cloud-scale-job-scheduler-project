@@ -19,10 +19,10 @@ data "aws_ami" "ubuntu_ami" {
 }
 
 resource "aws_instance" "nat_instance" {
-  for_each                    = var.ec2_nat_instance_config
-  availability_zone           = each.value.availability_zone
-  instance_type               = each.value.instance_type
-  ami                         = data.aws_ami.ubuntu_ami
+  for_each          = var.ec2_nat_instance_config
+  availability_zone = each.value.availability_zone
+  instance_type     = each.value.instance_type
+  ami               = data.aws_ami.ubuntu_ami
   # element() uses modulo wrap-around (index % length(list)) which prevents
   # out-of-bounds crashes if you create 4 instances in only 2 subnets
   subnet_id                   = element(aws_subnet.subnets_in_main_vpc[*].id, each.value.subnet_index)
@@ -43,11 +43,11 @@ resource "aws_instance" "nat_instance" {
 }
 
 resource "aws_eip" "NAT_elastic_IP" {
-  for_each = aws_instance.nat_instance
-  domain   = "vpc"
-  instance = each.value.id
+  for_each   = aws_instance.nat_instance
+  domain     = "vpc"
+  instance   = each.value.id
   depends_on = [aws_internet_gateway.igw_for_main_vpc]
-  tags   = { Name = "${each.key}-NAT-eip" }
+  tags       = { Name = "${each.key}-NAT-eip" }
 }
 
 resource "aws_key_pair" "public_SSH_key" {
