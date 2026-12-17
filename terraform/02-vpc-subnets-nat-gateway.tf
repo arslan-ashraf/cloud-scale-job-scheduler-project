@@ -1,4 +1,4 @@
-module "vpc_network_module" {
+module "vpc_network" {
   source                  = "./modules/network"
   vpc_config              = var.vpc_config
   subnet_config           = var.subnet_config
@@ -7,7 +7,7 @@ module "vpc_network_module" {
 }
 
 
-# module "vpc_network_module" {
+# module "vpc_network" {
 #   source = "./modules/network"
 
 # vpc_config = {
@@ -52,9 +52,9 @@ module "vpc_network_module" {
 
 # }
 
-# ec2_nat_instance_config = {
-#   instance_type     = "t3a.medium"
-#   availability_zone = "us-east-1a"
-#   subnet_index      = 0
-# }
+#   ec2_nat_instance_config = {
+#     instance_type     = "t3a.medium"
+#     availability_zone = "us-east-1a"
+#     subnet_index      = 0
+#   }
 # }

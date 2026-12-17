@@ -58,6 +58,8 @@ variable "ec2_nat_instance_config" {
     vpc_security_group_ids = optional(list(string), [])
   }))
 
+  default = {}
+
   validation {
     condition     = length(var.ec2_nat_instance_config) <= 4
     error_message = "You can define a maximum of 4 EC2 NAT instances."
@@ -74,14 +76,14 @@ variable "ec2_nat_instance_config" {
 
   validation {
     condition = alltrue([
-      for config in values(var.ec2_instance_config) : contains(["t2.nano", "t3.nano", "t3a.medium"], config.instance_type)
+      for config in values(var.ec2_nat_instance_config) : contains(["t2.nano", "t3.nano", "t3a.medium"], config.instance_type)
     ])
     error_message = "Only t2.nano, t3.nano, t3a.medium instances are allowed."
   }
 
   validation {
     condition = alltrue([
-      for config in values(var.ec2_instance_config) : contains(["ubuntu", "debian"], config.ami)
+      for config in values(var.ec2_nat_instance_config) : contains(["ubuntu", "debian"], config.ami)
     ])
     error_message = "Only \"ubuntu\" and \"debian\" AMIs are allowed."
   }

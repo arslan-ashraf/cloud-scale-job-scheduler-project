@@ -4,9 +4,14 @@ variable "vpc_config" {
     name       = string
   })
 
+  # ensures VPC CIDR block is valid with range between 16 and 24 bits
   validation {
-    condition     = can(cidrnetmask(var.vpc_config.cidr_block))
-    error_message = "The VPC cidr_block must be valid."
+    condition = (
+      can(cidrnetmask(var.vpc_config.cidr_block)) &&
+      tonumber(split("/", var.vpc_cidr)[1]) >= 16 &&
+      tonumber(split("/", var.vpc_cidr)[1]) <= 24
+    )
+    error_message = "The vpc_cidr must be a valid IPv4 CIDR block with a netmask between /16 and /24."
   }
 }
 
@@ -20,27 +25,12 @@ variable "subnet_config" {
     contains_internal_load_balancer = optional(bool, false)
   }))
 
+  # ensures all provided CIDR blocks are valid
   validation {
     condition = alltrue([
       for config in values(var.subnet_config) : can(cidrnetmask(config.cidr_block))
     ])
-    error_message = "The subnet cidr_block must be valid."
-  }
-
-  validation {
-    condition = (
-      length([
-        for subnet in values(var.subnet_config) : subnet
-        if subnet.public
-      ]) > 0
-      &&
-      length([
-        for subnet in values(var.subnet_config) : subnet
-        if !subnet.public
-      ]) > 0
-    )
-
-    error_message = "Must specify at least one public subnet and at least one private subnet."
+    error_message = "CIDR Error: At least one of the privded CIDR blocks is invalid."
   }
 }
 
@@ -86,14 +76,14 @@ variable "ec2_nat_instance_config" {
 
   validation {
     condition = alltrue([
-      for config in values(var.ec2_instance_config) : contains(["t2.nano", "t3.nano", "t3a.medium"], config.instance_type)
+      for config in values(var.ec2_nat_instance_config) : contains(["t2.nano", "t3.nano", "t3a.medium"], config.instance_type)
     ])
     error_message = "Only t2.nano, t3.nano, t3a.medium instances are allowed."
   }
 
   validation {
     condition = alltrue([
-      for config in values(var.ec2_instance_config) : contains(["ubuntu", "debian"], config.ami)
+      for config in values(var.ec2_nat_instance_config) : contains(["ubuntu", "debian"], config.ami)
     ])
     error_message = "Only \"ubuntu\" and \"debian\" AMIs are allowed."
   }

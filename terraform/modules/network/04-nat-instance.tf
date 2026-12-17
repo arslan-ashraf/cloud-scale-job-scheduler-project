@@ -15,12 +15,11 @@ data "aws_ami" "ubuntu_ami" {
     name   = "virtualization-type"
     values = ["hvm"]
   }
-
 }
 
 
-# pulls out after subnets are created so the subnet's ID can be 
-# extracted for the ec2 instance
+# pulls out public subnets after they are created so the subnet's ID 
+# can be extracted for provisioning the ec2 nat instances
 locals {
   public_subnets_list = [
     for subnet_name, subnet in aws_subnet.subnets_in_main_vpc : subnet
