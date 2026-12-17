@@ -40,26 +40,10 @@ subnet_config = {
 
 }
 
-
-
-
-
-
-
-ec2_instance_config = {
-  instance1 = {
-    instance_type = "t2.nano"
-    ami           = "ubuntu"
-    # subnet_name = "private_subnet"   # default option in variables.tf
+ec2_nat_instance_config = {
+  nat_instance_1 = {
+    instance_type     = "t3a.medium"
+    availability_zone = "us-east-1a"
+    subnet_index      = 0
   }
-
-  instance2 = {
-    instance_type = "t2.nano"
-    ami           = "debian"
-    subnet_name   = "public_subnet"
-  }
-}
-
-NAT_instance_config = {
-  instance_type = "t3.nano"
 }

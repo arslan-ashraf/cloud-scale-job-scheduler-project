@@ -1,9 +1,9 @@
 module "vpc_network_module" {
   source = "./modules/network"
 
-  vpc_config = var.vpc_config
-
-  subnet_config = var.subnet_config
+  vpc_config              = var.vpc_config
+  subnet_config           = var.subnet_config
+  ec2_nat_instance_config = var.ec2_nat_instance_config
 
   # vpc_config = {
   #   cidr_block = "10.0.0.0/16"
@@ -47,7 +47,9 @@ module "vpc_network_module" {
 
   # }
 
-  # NAT_instance_config = {
-  #   instance_type = "t3.nano"
+  # ec2_nat_instance_config = {
+  #   instance_type     = "t3a.medium"
+  #   availability_zone = "us-east-1a"
+  #   subnet_index      = 0
   # }
 }

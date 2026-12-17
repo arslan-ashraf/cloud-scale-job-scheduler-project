@@ -44,14 +44,20 @@ variable "subnet_config" {
   }
 }
 
-variable "NAT_instance_config" {
-  type = object({
-    instance_type = string
-    ami           = optional(string, "ami-0ec10929233384c7f") # ubuntu ami
-  })
+variable "ec2_nat_instance_config" {
+  type = map(object({
+    instance_type     = string
+    availability_zone = string
+    subnet_index      = number
+  }))
+
+  validation {
+    condition     = can(cidrnetmask(var.vpc_config.cidr_block))
+    error_message = "The VPC cidr_block must be valid."
+  }
 }
 
 variable "eks_cluster_name" {
   type    = string
-  default = "example_eks_cluster"
+  default = "main_eks_cluster"
 }
