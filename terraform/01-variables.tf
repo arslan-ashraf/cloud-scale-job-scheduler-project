@@ -48,8 +48,8 @@ variable "ec2_nat_instance_config" {
 
   validation {
     condition = alltrue([
-      for config in values(var.ec2_nat_instance_config) 
-      : 
+      for config in values(var.ec2_nat_instance_config)
+      :
       contains(["us-east-1a", "us-east-1b", "us-east-1c"], config.availability_zone)
     ])
     error_message = "Only allowed AZs are: us-east-1a, us-east-1b, us-east-1c."
