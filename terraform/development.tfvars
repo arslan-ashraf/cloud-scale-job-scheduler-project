@@ -39,12 +39,12 @@ subnet_config = {
 
 }
 
-nat_instance_count = 1
+# nat_instance_count = 1
 
-ec2_nat_instance_config = {
-  nat_instance_1 = {
-    instance_type     = "t3a.medium"
-    availability_zone = "us-east-1a"
-    subnet_index      = 0
-  }
-}
+# ec2_nat_instance_config = {
+#   nat_instance_1 = {
+#     instance_type     = "t3a.medium"
+#     availability_zone = "us-east-1a"
+#     subnet_index      = 0
+#   }
+# }
