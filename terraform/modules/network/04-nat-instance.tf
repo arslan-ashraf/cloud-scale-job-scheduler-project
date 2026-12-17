@@ -1,10 +1,29 @@
+data "aws_ami" "ubuntu_ami" {
+  # Canonical's account ID, ensures the image is from Canonical and not
+  # community or elsewhere
+  owners      = ["099720109477"]
+  most_recent = true
+
+  filter {
+    name = "name"      # the AMI name field in AWS
+    # to find the string inside the values array, use:
+    # aws ec2 describe-images --region us-east-1 --image-ids ami-0ec10929233384c7f
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20260313"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+
+}
+
 resource "aws_instance" "nat_instance" {
-  availability_zone = values(local.public_subnets_for_NAT_instance)[0].AZ
-  ami               = var.NAT_instance_config.ami
-  instance_type     = var.NAT_instance_config.instance_type
-  subnet_id = aws_subnet.subnets_in_main_vpc[
-    keys(local.public_subnets_for_NAT_instance)[0]
-  ].id
+  for_each          = var.instances
+  availability_zone = each.value.availability_zone
+  instance_type     = each.value.instance_type
+  ami               = data.aws_ami.ubuntu_ami
+  subnet_id         = element(aws_subnet.subnets_in_main_vpc[*].id, each.value.subnet_index)
   associate_public_ip_address = true
   key_name                    = aws_key_pair.public_SSH_key.key_name
   user_data                   = file("${path.module}/nat_instance_user_data.sh")
@@ -35,3 +54,9 @@ resource "aws_key_pair" "public_SSH_key" {
   key_name   = "key-for-ec2-connection"
   public_key = file("~/.ssh/key-for-ec2-connection.pub")
 }
+
+
+
+
+
+

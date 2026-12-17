@@ -23,7 +23,7 @@ output "vpc_id" {
 
 output "public_subnets" {
   value       = local.output_public_subnets
-  description = "Map of public subnets and their AZs"
+  description = "Map of public subnet IDs and their AZs"
 }
 
 output "public_subnet_ids" {
