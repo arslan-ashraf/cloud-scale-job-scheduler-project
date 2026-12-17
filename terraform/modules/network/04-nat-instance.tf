@@ -43,11 +43,6 @@ resource "aws_instance" "nat_instance" {
 }
 
 resource "aws_eip" "NAT_elastic_IP" {
-  domain = "vpc"
-  tags   = { Name = "${each.key}-NAT-eip" }
-}
-
-resource "aws_eip" "web" {
   for_each = aws_instance.nat_instance
   domain   = "vpc"
   instance = each.value.id
