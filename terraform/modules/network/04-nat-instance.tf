@@ -19,7 +19,7 @@ data "aws_ami" "ubuntu_ami" {
 }
 
 resource "aws_instance" "nat_instance" {
-  for_each                    = var.instances
+  for_each                    = var.ec2_nat_instance_config
   availability_zone           = each.value.availability_zone
   instance_type               = each.value.instance_type
   ami                         = data.aws_ami.ubuntu_ami
@@ -44,12 +44,15 @@ resource "aws_instance" "nat_instance" {
 
 resource "aws_eip" "NAT_elastic_IP" {
   domain = "vpc"
-  tags   = { Name = "NAT_elastic_IP" }
+  tags   = { Name = "${each.key}-NAT-eip" }
 }
 
-resource "aws_eip_association" "nat_ip_ec2_attach" {
-  allocation_id = aws_eip.NAT_elastic_IP.id
-  instance_id   = aws_instance.nat_instance.id
+resource "aws_eip" "web" {
+  for_each = aws_instance.nat_instance
+  domain   = "vpc"
+  instance = each.value.id
+  depends_on = [aws_internet_gateway.igw_for_main_vpc]
+  tags   = { Name = "${each.key}-NAT-eip" }
 }
 
 resource "aws_key_pair" "public_SSH_key" {

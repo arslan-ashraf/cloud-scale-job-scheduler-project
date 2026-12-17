@@ -37,9 +37,9 @@ resource "aws_vpc" "main_vpc" {
   tags       = { Name = var.vpc_config.name }
 }
 
-resource "aws_internet_gateway" "internet_gateway_for_main_vpc" {
+resource "aws_internet_gateway" "igw_for_main_vpc" {
   vpc_id = aws_vpc.main_vpc.id
-  tags   = { Name = "internet_gateway_for_main_vpc" }
+  tags   = { Name = "igw_for_main_vpc" }
 }
 
 # multiple subnets (public and private) with for_each loop
@@ -88,7 +88,7 @@ resource "aws_route_table" "route_table_for_public_subnets" {
     cidr_block = "0.0.0.0/0"
 
     # target used to get to destination
-    gateway_id = aws_internet_gateway.internet_gateway_for_main_vpc.id
+    gateway_id = aws_internet_gateway.igw_for_main_vpc.id
   }
 
   tags = { Name = "route_table_for_public_subnets" }
