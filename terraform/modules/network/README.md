@@ -48,7 +48,7 @@ module "vpc_network_module" {
   ec2_nat_instance_config = {
     instance_type          = "t3a.medium"
     availability_zone      = "us-east-1a"
-    subnet_index           = 0
+    subnet_index           = 0  # 
   }
 }
 ```

@@ -87,7 +87,7 @@ resource "aws_route_table" "route_table_for_public_subnets" {
     # destination
     cidr_block = "0.0.0.0/0"
 
-    # target used to get to destination
+    # target (internet gateway) used to get to destination (cidr_block)
     gateway_id = aws_internet_gateway.igw_for_main_vpc.id
   }
 
@@ -116,7 +116,7 @@ resource "aws_route_table" "route_table_for_private_subnets" {
     # destination
     cidr_block = "0.0.0.0/0"
 
-    # target to reach destintion
+    # target (NAT instance) used to get to destination (cidr_block)
     network_interface_id = aws_instance.nat_instance.primary_network_interface_id
   }
 
