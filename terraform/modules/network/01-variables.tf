@@ -37,6 +37,7 @@ variable "subnet_config" {
 variable "nat_instance_count" {
   description = "Number of EC2 NAT instances to create (0 to 4)"
   type        = number
+  default     = 0
 
   validation {
     condition = (
