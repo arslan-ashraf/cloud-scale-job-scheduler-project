@@ -8,8 +8,8 @@ variable "vpc_config" {
   validation {
     condition = (
       can(cidrnetmask(var.vpc_config.cidr_block)) &&
-      tonumber(split("/", var.vpc_cidr)[1]) >= 16 &&
-      tonumber(split("/", var.vpc_cidr)[1]) <= 24
+      tonumber(split("/", var.vpc_config.cidr_block)[1]) >= 16 &&
+      tonumber(split("/", var.vpc_config.cidr_block)[1]) <= 24
     )
     error_message = "The vpc_cidr must be a valid IPv4 CIDR block with a netmask between /16 and /24."
   }
