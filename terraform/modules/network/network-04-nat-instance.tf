@@ -21,8 +21,8 @@ data "aws_ami" "ubuntu_ami" {
 # pulls out public subnets after they are created so the subnet's ID 
 # can be extracted for provisioning the ec2 nat instances
 locals {
-  public_subnets_list = [
-    for subnet_name, subnet in aws_subnet.subnets_in_main_vpc : subnet
+  public_subnets = [
+    for subnet_name, subnet in aws_subnet.public_subnets : subnet
     if strcontains(subnet_name, "public")
   ]
 }
@@ -35,7 +35,7 @@ resource "aws_instance" "nat_instance" {
 
   # element() uses modulo wrap-around (index % length(list)) which prevents
   # out-of-bounds crashes if you create more instances than subnets
-  subnet_id                   = element(local.public_subnets_list[*].id, each.value.subnet_index)
+  subnet_id                   = element(local.public_subnets[*].id, each.value.subnet_index)
   associate_public_ip_address = true
   key_name                    = aws_key_pair.public_SSH_key.key_name
   user_data                   = file("${path.module}/nat_instance_user_data.sh")

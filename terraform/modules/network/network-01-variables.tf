@@ -81,6 +81,11 @@ variable "ec2_nat_instance_config" {
   default = {}
 
   validation {
+    condition     = length(var.ec2_nat_instance_config) == var.nat_instance_count
+    error_message = "The number of EC2 NAT instances passed in must equal nat_instance_count."
+  }
+
+  validation {
     condition     = length(var.ec2_nat_instance_config) <= 4
     error_message = "You can define a maximum of 4 EC2 NAT instances."
   }
