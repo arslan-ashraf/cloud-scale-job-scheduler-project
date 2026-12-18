@@ -1,3 +1,8 @@
+variable "eks_cluster_name" {
+  type    = string
+  default = "main_eks_cluster"
+}
+
 variable "vpc_config" {
   type = object({
     cidr_block = string
