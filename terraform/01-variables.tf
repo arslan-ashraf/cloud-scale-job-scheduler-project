@@ -26,7 +26,6 @@ variable "public_subnet_config" {
     cidr_block                      = string
     contains_NAT_instance           = optional(bool, false)
     contains_external_load_balancer = optional(bool, false)
-    contains_internal_load_balancer = optional(bool, false)
   }))
 
   # ensures all provided CIDR blocks are valid
@@ -42,8 +41,6 @@ variable "private_subnet_config" {
   type = map(object({
     AZ                              = string
     cidr_block                      = string
-    contains_NAT_instance           = optional(bool, false)
-    contains_external_load_balancer = optional(bool, false)
     contains_internal_load_balancer = optional(bool, false)
   }))
 

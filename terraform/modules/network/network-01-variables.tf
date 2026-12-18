@@ -20,13 +20,27 @@ variable "vpc_config" {
   }
 }
 
-variable "subnet_config" {
+variable "public_subnet_config" {
   type = map(object({
     AZ                              = string
     cidr_block                      = string
-    public                          = optional(bool, false)
     contains_NAT_instance           = optional(bool, false)
     contains_external_load_balancer = optional(bool, false)
+  }))
+
+  # ensures all provided CIDR blocks are valid
+  validation {
+    condition = alltrue([
+      for config in values(var.subnet_config) : can(cidrnetmask(config.cidr_block))
+    ])
+    error_message = "CIDR Error: At least one of the privded CIDR blocks is invalid."
+  }
+}
+
+variable "private_subnet_config" {
+  type = map(object({
+    AZ                              = string
+    cidr_block                      = string
     contains_internal_load_balancer = optional(bool, false)
   }))
 
