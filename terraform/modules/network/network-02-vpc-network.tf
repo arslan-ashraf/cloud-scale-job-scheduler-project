@@ -74,8 +74,8 @@ resource "aws_subnet" "private_subnets" {
 ###################################################################
 
 resource "aws_route_table" "route_table_for_public_subnets" {
-  for_each = var.
-  vpc_id = aws_vpc.main_vpc.id
+  for_each = var.nat_instance_count
+  vpc_id   = aws_vpc.main_vpc.id
 
   route {
     # destination
