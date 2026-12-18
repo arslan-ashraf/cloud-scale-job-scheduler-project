@@ -1,40 +1,3 @@
-locals {
-  public_subnets = {
-    for key, config in var.subnet_config : key => config if config.public == true
-  }
-
-  private_subnets = {
-    for key, config in var.subnet_config : key => config if config.public == false
-  }
-
-  public_subnets_for_NAT_instance = {
-    for key, config in var.subnet_config :
-    key => config if config.public == true &&
-    config.contains_NAT_instance == true
-  }
-}
-
-# local.public_subnets pulls out exactly as listed in *.tfvars files,
-# it looks as following after being populated:
-# public_subnets = {
-#   public_subnet_a = {
-#     cidr_block                      = "10.0.1.0/24"
-#     public                          = true
-#     AZ                              = "us-east-1a"
-#     contains_NAT_instance           = true
-#     contains_external_load_balancer = true
-#     contains_internal_load_balancer = false
-#   }
-#   public_subnet_c = {
-#     cidr_block                      = "10.0.3.0/24"
-#     public                          = true
-#     AZ                              = "us-east-1c"
-#     contains_NAT_instance           = false
-#     contains_external_load_balancer = true
-#     contains_internal_load_balancer = false
-#   }
-# }
-
 data "aws_availability_zones" "AZs" {
   state = "available"
 }
@@ -50,7 +13,7 @@ resource "aws_internet_gateway" "igw_for_main_vpc" {
 }
 
 resource "aws_subnet" "public_subnets" {
-  for_each          = var.subnet_config
+  for_each          = var.public_subnet_config
   vpc_id            = aws_vpc.main_vpc.id
   availability_zone = each.value.AZ
   cidr_block        = each.value.cidr_block
