@@ -25,9 +25,6 @@ resource "aws_subnet" "public_subnets" {
     each.value.contains_external_load_balancer == true ? {
       "kubernetes.io/role/elb" = 1 # required tag for load balancer
     } : {},
-    each.value.contains_internal_load_balancer == true ? {
-      "kubernetes.io/role/internal-elb" = 1 # required tag for load balancer
-    } : {},
     each.value.contains_NAT_instance == true ? {
       contains_NAT_instance = true
     } : contains_NAT_instance = false
@@ -43,7 +40,7 @@ resource "aws_subnet" "public_subnets" {
 
 
 resource "aws_subnet" "private_subnets" {
-  for_each          = var.subnet_config
+  for_each          = var.private_subnet_config
   vpc_id            = aws_vpc.main_vpc.id
   availability_zone = each.value.AZ
   cidr_block        = each.value.cidr_block
@@ -52,9 +49,6 @@ resource "aws_subnet" "private_subnets" {
     {
       Name = each.key
     },
-    each.value.contains_external_load_balancer == true ? {
-      "kubernetes.io/role/elb" = 1 # required tag for load balancer
-    } : {},
     each.value.contains_internal_load_balancer == true ? {
       "kubernetes.io/role/internal-elb" = 1 # required tag for load balancer
     } : {},
