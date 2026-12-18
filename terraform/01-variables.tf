@@ -81,6 +81,20 @@ variable "ec2_nat_instance_config" {
   default = {}
 
   validation {
+    condition = alltrue([
+      for config in values(var.ec2_nat_instance_config)
+      :
+      length(config.availability_zone) == length(distinct(config.availability_zone))
+    ])
+    error_message = "Only one NAT instance can be provisioned in each Availability Zone."
+  }
+
+  validation {
+    condition     = length(var.ec2_nat_instance_config) == var.nat_instance_count
+    error_message = "The number of EC2 NAT instances passed in must equal nat_instance_count."
+  }
+
+  validation {
     condition     = length(var.ec2_nat_instance_config) <= 4
     error_message = "You can define a maximum of 4 EC2 NAT instances."
   }
@@ -99,12 +113,5 @@ variable "ec2_nat_instance_config" {
       for config in values(var.ec2_nat_instance_config) : contains(["t2.nano", "t3.nano", "t3a.medium"], config.instance_type)
     ])
     error_message = "Only t2.nano, t3.nano, t3a.medium instances are allowed."
-  }
-
-  validation {
-    condition = alltrue([
-      for config in values(var.ec2_nat_instance_config) : contains(["ubuntu", "debian"], config.ami)
-    ])
-    error_message = "Only \"ubuntu\" and \"debian\" AMIs are allowed."
   }
 }
