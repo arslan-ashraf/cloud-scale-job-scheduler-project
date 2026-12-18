@@ -27,7 +27,7 @@ resource "aws_subnet" "public_subnets" {
     } : {},
     each.value.contains_NAT_instance == true ? {
       contains_NAT_instance = true
-    } : contains_NAT_instance = false
+    } : { contains_NAT_instance = false }
   )
 
   lifecycle {

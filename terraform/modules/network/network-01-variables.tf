@@ -31,7 +31,7 @@ variable "public_subnet_config" {
   # ensures all provided CIDR blocks are valid
   validation {
     condition = alltrue([
-      for config in values(var.subnet_config) : can(cidrnetmask(config.cidr_block))
+      for config in values(var.public_subnet_config) : can(cidrnetmask(config.cidr_block))
     ])
     error_message = "CIDR Error: At least one of the privded CIDR blocks is invalid."
   }
@@ -47,7 +47,7 @@ variable "private_subnet_config" {
   # ensures all provided CIDR blocks are valid
   validation {
     condition = alltrue([
-      for config in values(var.subnet_config) : can(cidrnetmask(config.cidr_block))
+      for config in values(var.private_subnet_config) : can(cidrnetmask(config.cidr_block))
     ])
     error_message = "CIDR Error: At least one of the privded CIDR blocks is invalid."
   }
