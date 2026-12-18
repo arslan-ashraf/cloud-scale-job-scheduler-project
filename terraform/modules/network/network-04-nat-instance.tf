@@ -40,7 +40,7 @@ resource "aws_instance" "nat_instance" {
     aws_security_group.security_group_for_NAT_instance.id
   ]
 
-  depends_on = [aws_subnet.subnets_in_main_vpc]
+  depends_on = [aws_subnet.public_subnets]
 
   tags = { Name = each.key, AMI = "ubuntu-ami" }
 }
