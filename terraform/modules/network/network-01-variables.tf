@@ -114,11 +114,4 @@ variable "ec2_nat_instance_config" {
     ])
     error_message = "Only t2.nano, t3.nano, t3a.medium instances are allowed."
   }
-
-  validation {
-    condition = alltrue([
-      for config in values(var.ec2_nat_instance_config) : contains(["ubuntu", "debian"], config.ami)
-    ])
-    error_message = "Only \"ubuntu\" and \"debian\" AMIs are allowed."
-  }
 }
