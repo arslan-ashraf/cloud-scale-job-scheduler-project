@@ -150,11 +150,3 @@ resource "aws_route_table_association" "rtb_private_subnets_assoc" {
   subnet_id      = aws_subnet.private_subnets[each.key].id
   route_table_id = aws_route_table.route_table_for_private_subnets[each.value].id
 }
-
-# note: a subnet can only be attached to a single route table
-# hence, one route table, multiple possible subnets
-# resource "aws_route_table_association" "rtb_private_subnets_assoc" {
-#   for_each       = aws_subnet.private_subnets
-#   subnet_id      = aws_subnet.private_subnets[each.key].id
-#   route_table_id = aws_route_table.route_table_for_private_subnets[each.key].id
-# }
