@@ -1,3 +1,13 @@
+variable "vpc_id" {
+  type        = string
+  description = "VPC ID where EKS will be deployed."
+}
+
+variable "private_subnet_ids" {
+  type        = list(string)
+  description = "Subnet IDs where EKS workers will be deployed."
+}
+
 variable "aws_region" {
   type    = string
   default = "us-east-1"
