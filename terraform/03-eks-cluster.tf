@@ -1,5 +1,5 @@
 module "eks_cluster" {
-  source                    = "./modules/eks-cluster"
+  source                    = "./modules/02-eks-cluster"
   eks_cluster_name          = var.eks_cluster_name
   vpc_id                    = module.vpc_network.vpc_id
   vpc_cidr_block            = module.vpc_network.vpc_cidr_block
