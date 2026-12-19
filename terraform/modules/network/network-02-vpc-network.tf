@@ -125,7 +125,7 @@ resource "aws_route_table" "route_table_for_private_subnets" {
 # subnet_5                route_table_1
 
 locals {
-  subnet_keys      = keys(aws_subnet.public_subnets)
+  subnet_keys      = keys(aws_subnet.private_subnets)
   route_table_keys = keys(aws_route_table.route_table_for_private_subnets)
 
   subnet_route_table_map = {
@@ -136,11 +136,11 @@ locals {
 
 # subnet_route_table_map looks something like this:
 # subnet_route_table_map = {
-#   public_subnet_1 = "route_table_1"
-#   public_subnet_2 = "route_table_2"
-#   public_subnet_3 = "route_table_1"
-#   public_subnet_4 = "route_table_2"
-#   public_subnet_5 = "route_table_1"
+#   private_subnet_1 = "route_table_1"
+#   private_subnet_2 = "route_table_2"
+#   private_subnet_3 = "route_table_1"
+#   private_subnet_4 = "route_table_2"
+#   private_subnet_5 = "route_table_1"
 # }
 
 # note: a subnet can only be attached to a single route table
