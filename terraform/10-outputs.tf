@@ -15,7 +15,7 @@ output "private_subnets" {
   description = "Private subnets for EKS worker nodes."
 }
 
-output "NAT_instance_network_interface_id" {
-  value       = module.vpc_network.NAT_instance_network_interface_id
-  description = "The Network Interface ID of the NAT Instances"
+output "NAT_instances" {
+  value       = module.vpc_network.NAT_instances
+  description = "The Network Interface ID of all the NAT Instances."
 }

@@ -14,7 +14,7 @@ output "private_subnets" {
 }
 
 
-output "NAT_instance_network_interface_id" {
-  value       = aws_instance.nat_instance[*].primary_network_interface_id
+output "NAT_instances" {
+  value       = aws_instance.nat_instances
   description = "The Network Interface ID of all the NAT Instances."
 }

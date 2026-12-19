@@ -19,14 +19,11 @@ data "aws_ami" "ubuntu_ami" {
 
 
 resource "aws_instance" "nat_instance" {
-  for_each          = var.ec2_nat_instance_config
-  availability_zone = each.value.availability_zone
-  instance_type     = each.value.instance_type
-  ami               = data.aws_ami.ubuntu_ami.id
-
-  # element() uses modulo wrap-around (index % length(list)) which prevents
-  # out-of-bounds crashes if you create more instances than subnets
-  subnet_id                   = element(aws_subnet.public_subnets[*].id, each.value.subnet_index)
+  for_each                    = var.ec2_nat_instance_config
+  availability_zone           = each.value.availability_zone
+  instance_type               = each.value.instance_type
+  ami                         = data.aws_ami.ubuntu_ami.id
+  subnet_id                   = aws_subnet.public_subnets[each.value.subnet_name].id
   associate_public_ip_address = true
   key_name                    = aws_key_pair.public_SSH_key.key_name
   user_data                   = file("${path.module}/nat_instance_user_data.sh")
