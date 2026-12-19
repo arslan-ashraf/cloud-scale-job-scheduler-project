@@ -9,7 +9,6 @@ output "public_subnets" {
   description = "Public subnets for ALB, NLB, etc."
 }
 
-
 output "private_subnets" {
   value       = module.vpc_network.private_subnets
   description = "Private subnets for EKS worker nodes."

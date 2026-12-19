@@ -8,7 +8,7 @@ output "public_subnets" {
   description = "Map of public subnet IDs and their AZs."
 }
 
-output "private_subnet_ids" {
+output "public_subnet_ids" {
   value       = [for subnet in aws_subnet.public_subnets : subnet.id]
   description = "IDs of public subnets."
 }
