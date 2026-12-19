@@ -4,14 +4,14 @@ output "vpc_id" {
   value = module.vpc_network.vpc_id
 }
 
-output "public_subnets" {
-  value       = module.vpc_network.public_subnets
-  description = "Public subnets for ALB, NLB, etc."
+output "public_subnet_ids" {
+  value       = module.vpc_network.public_subnet_ids
+  description = "Public subnet IDs for ALB, NLB, etc."
 }
 
-output "private_subnets" {
-  value       = module.vpc_network.private_subnets
-  description = "Private subnets for EKS worker nodes."
+output "private_subnet_ids" {
+  value       = module.vpc_network.private_subnet_ids
+  description = "Private subnet IDs for EKS worker nodes."
 }
 
 output "NAT_instances_network_interface_id" {

@@ -6,7 +6,7 @@ resource "aws_eks_cluster" "main_eks_cluster" {
   # VPC configuration for control plane networking
   vpc_config {
     # subnets where EKS control plane ENIs will be placed (should be private)
-    subnet_ids = data.terraform_remote_state.vpc_network.outputs.private_subnet_ids
+    subnet_ids = var.private_subnet_ids
 
     # # security group for the EKS control plane
     # security_group_ids = [
