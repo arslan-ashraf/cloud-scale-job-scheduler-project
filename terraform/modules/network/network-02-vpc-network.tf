@@ -28,7 +28,7 @@ resource "aws_subnet" "public_subnets" {
       Name = each.key
     },
     {
-      "kubernetes.io/cluster/${var.eks_cluster_name}" = "shared" 
+      "kubernetes.io/cluster/${var.eks_cluster_name}" = "shared"
     },
     each.value.contains_external_load_balancer == true ? {
       "kubernetes.io/role/elb" = 1 # required tag for load balancer
