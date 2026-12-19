@@ -7,12 +7,12 @@ resource "aws_vpc_endpoint" "s3_gateway_endpoint" {
   vpc_id            = var.vpc_id
   service_name      = "com.amazonaws.${var.aws_region}.s3"
   vpc_endpoint_type = "Gateway"
-  route_table_ids   = [aws_route_table.private_rt.id]
+  route_table_ids   = var.private_route_table_ids
 }
 
 
 locals {
-  aws_services = {
+  aws_service_endpoints = {
     "eks"      = "com.amazonaws.${var.aws_region}.eks"
     "eks_auth" = "com.amazonaws.${var.aws_region}.eks-auth" # pods can assume IAM roles through pod identiy agent
     "ec2"      = "com.amazonaws.${var.aws_region}.ec2"
@@ -32,12 +32,11 @@ locals {
 }
 
 resource "aws_vpc_endpoint" "interface_endpoints" {
-  for_each            = local.aws_services
-  vpc_id              = aws_vpc.eks_vpc.id
+  for_each            = local.aws_service_endpoints
+  vpc_id              = var.vpc_id
   service_name        = each.value
   vpc_endpoint_type   = "Interface"
   private_dns_enabled = true
   security_group_ids  = [aws_security_group.vpc_endpoints_sg.id]
-
   subnet_ids = var.private_subnet_ids
 }
