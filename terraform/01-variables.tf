@@ -3,11 +3,6 @@ variable "aws_region" {
   default = "us-east-1"
 }
 
-variable "eks_cluster_name" {
-  type    = string
-  default = "main_eks_cluster"
-}
-
 variable "vpc_config" {
   type = object({
     cidr_block = string
@@ -118,4 +113,70 @@ variable "ec2_nat_instance_config" {
     ])
     error_message = "Only t2.nano, t3.nano, t3a.medium instances are allowed."
   }
+}
+
+variable "eks_cluster_name" {
+  type    = string
+  default = "main_eks_cluster"
+}
+
+variable "cluster_endpoint_private_access" {
+  description = "Whether to enable private access to EKS control plane endpoint"
+  type        = bool
+  default     = false
+}
+
+variable "cluster_endpoint_public_access" {
+  description = "Whether to enable public access to EKS control plane endpoint"
+  type        = bool
+  default     = true
+}
+
+# EKS API Server is allowed to be reached from anywhere
+variable "cluster_endpoint_public_access_cidrs" {
+  type    = list(string)
+  default = ["0.0.0.0/0"]
+}
+
+
+variable "kubernetes_version" {
+  type    = string
+  default = "1.37"
+}
+
+variable "worker_node_instance_type" {
+  description = "List of EC2 instance types for the node group"
+  type        = string
+  default     = "t3a.medium" # or t3.medium
+}
+
+variable "node_capacity_type" {
+  description = "Instance capacity type: ON_DEMAND or SPOT"
+  type        = string
+  default     = "ON_DEMAND"
+}
+
+# root volume size (GiB) for worker nodes
+variable "node_disk_size" {
+  description = "Minimum 20 GiB is required disk size for AL2023_x86_64_STANDARD ami-type for worker nodes"
+  type        = number
+  default     = 20 #  in GiB
+}
+
+variable "eks_num_nodes_desired" {
+  description = "The desired number of worker nodes in EKS cluster."
+  type        = number
+  default     = 1
+}
+
+variable "eks_num_nodes_min" {
+  description = "The minimum number of worker nodes in EKS cluster."
+  type        = number
+  default     = 1
+}
+
+variable "eks_num_nodes_max" {
+  description = "The maximum number of worker nodes in EKS cluster."
+  type        = number
+  default     = 2
 }
