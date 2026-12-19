@@ -99,7 +99,7 @@ resource "aws_route_table_association" "rtb_public_subnets_assoc" {
 ############### ROUTE TABLE FOR PRIVATE SUBNETS ###################
 ###################################################################
 
-# route all outbound private subnet EC2 traffic to the NAT Gateway
+# route all outbound private subnet EC2 traffic to the NAT Gateway/Instance
 resource "aws_route_table" "route_table_for_private_subnets" {
   for_each = aws_instance.nat_instances
   vpc_id   = aws_vpc.main_vpc.id
@@ -125,31 +125,30 @@ resource "aws_route_table" "route_table_for_private_subnets" {
 # subnet_5                route_table_1
 
 locals {
-  subnet_keys     = keys(aws_subnet.public_subnets)
-  route_table_keys = keys(aws_route_table.main_route_tables)
+  subnet_keys      = keys(aws_subnet.public_subnets)
+  route_table_keys = keys(aws_route_table.route_table_for_private_subnets)
 
   subnet_route_table_map = {
     for idx, subnet_key in local.subnet_keys :
-    subnet_key => local.route_table_keys[
-      idx % length(local.route_table_keys)
-    ]
+    subnet_key => local.route_table_keys[idx % length(local.route_table_keys)]
   }
 }
 
-subnet_route_table_map = {
-  public_subnet_1 = "route_table_1"
-  public_subnet_2 = "route_table_2"
-  public_subnet_3 = "route_table_1"
-  public_subnet_4 = "route_table_2"
-  public_subnet_5 = "route_table_1"
-}
+# subnet_route_table_map looks something like this:
+# subnet_route_table_map = {
+#   public_subnet_1 = "route_table_1"
+#   public_subnet_2 = "route_table_2"
+#   public_subnet_3 = "route_table_1"
+#   public_subnet_4 = "route_table_2"
+#   public_subnet_5 = "route_table_1"
+# }
 
-resource "aws_route_table_association" "public_association" {
-  for_each = local.subnet_route_table_map
-
-  subnet_id = aws_subnet.public_subnets[each.key].id
-
-  route_table_id = aws_route_table.main_route_tables[each.value].id
+# note: a subnet can only be attached to a single route table
+# hence, one route table, multiple possible subnets
+resource "aws_route_table_association" "rtb_private_subnets_assoc" {
+  for_each       = local.subnet_route_table_map
+  subnet_id      = aws_subnet.private_subnets[each.key].id
+  route_table_id = aws_route_table.route_table_for_private_subnets[each.value].id
 }
 
 # note: a subnet can only be attached to a single route table
