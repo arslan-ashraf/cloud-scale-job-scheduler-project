@@ -23,6 +23,11 @@ output "private_subnet_ids" {
   description = "IDs of private subnets."
 }
 
+output "private_route_table_ids" {
+  value       = [for rtb in aws_route_table.route_table_for_private_subnets : rtb.id]
+  description = "IDs of private route tables."
+}
+
 output "NAT_instances_network_interface_id" {
   value       = [for instance in aws_instance.nat_instances : instance.primary_network_interface_id]
   description = "The Network Interface ID of all the NAT Instances."

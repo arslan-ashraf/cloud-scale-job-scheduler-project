@@ -4,7 +4,7 @@
 # S3 gateway endpoint so that all addon installation traffic
 # remains within the internal AWS network
 resource "aws_vpc_endpoint" "s3_gateway_endpoint" {
-  vpc_id            = aws_vpc.eks_vpc.id
+  vpc_id            = var.vpc_id
   service_name      = "com.amazonaws.${var.aws_region}.s3"
   vpc_endpoint_type = "Gateway"
   route_table_ids   = [aws_route_table.private_rt.id]
@@ -39,8 +39,5 @@ resource "aws_vpc_endpoint" "interface_endpoints" {
   private_dns_enabled = true
   security_group_ids  = [aws_security_group.vpc_endpoints_sg.id]
 
-  subnet_ids = [
-    aws_subnet.private_subnet_1.id,
-    aws_subnet.private_subnet_2.id
-  ]
+  subnet_ids = var.private_subnet_ids
 }

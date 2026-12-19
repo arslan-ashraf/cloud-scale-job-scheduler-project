@@ -1,3 +1,8 @@
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
+}
+
 variable "vpc_id" {
   type    = string
 }
@@ -6,9 +11,8 @@ variable "private_subnet_ids" {
   type    = list(string)
 }
 
-variable "aws_region" {
-  type    = string
-  default = "us-east-1"
+variable "private_route_table_ids" {
+  type    = list(string)
 }
 
 variable "eks_cluster_name" {
@@ -66,11 +70,5 @@ variable "node_disk_size" {
 
 variable "kubernetes_version" {
   type    = string
-  default = "1.36"
+  default = "1.37"
 }
-
-# as a security best practice, we get the secret database_secrets_arn manually:
-# "arn:aws:secretsmanager:${local.region}:${local.account_id}:secret:my-secret*"
-# variable "database_secrets_arn" {
-#   type = string
-# }
