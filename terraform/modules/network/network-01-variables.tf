@@ -56,11 +56,11 @@ variable "private_subnet_config" {
 variable "nat_instance_count" {
   description = "Number of EC2 NAT instances to create (0 to 4)"
   type        = number
-  default     = 0
+  default     = 1
 
   validation {
     condition = (
-      var.nat_instance_count >= 0 &&
+      var.nat_instance_count >= 1 &&
       var.nat_instance_count <= 4 &&
       floor(var.nat_instance_count) == var.nat_instance_count
     )
@@ -78,14 +78,7 @@ variable "ec2_nat_instance_config" {
     vpc_security_group_ids = optional(list(string), [])
   }))
 
-  default = {}
-
   validation {
-    # condition = alltrue([
-    # for config in values(var.ec2_nat_instance_config)
-    # :
-    # length(config.availability_zone) == length(distinct(config.availability_zone))
-    # ])
     condition     = length(var.ec2_nat_instance_config) == length(distinct([for config in var.ec2_nat_instance_config : config.availability_zone]))
     error_message = "Only one NAT instance can be provisioned in each Availability Zone."
   }
@@ -93,6 +86,11 @@ variable "ec2_nat_instance_config" {
   validation {
     condition     = length(var.ec2_nat_instance_config) == var.nat_instance_count
     error_message = "The number of EC2 NAT instances passed in must equal nat_instance_count."
+  }
+
+  validation {
+    condition     = length(var.ec2_nat_instance_config) == 0
+    error_message = "You can define at least one EC2 NAT instance."
   }
 
   validation {
