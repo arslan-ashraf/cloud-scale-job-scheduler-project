@@ -39,6 +39,11 @@ variable "cluster_endpoint_public_access" {
   default     = true
 }
 
+variable "kubernetes_version" {
+  type    = string
+  default = "1.37"
+}
+
 # EKS API Server is allowed to be reached from anywhere
 variable "cluster_endpoint_public_access_cidrs" {
   type    = list(string)
@@ -68,7 +73,20 @@ variable "node_disk_size" {
   default     = 20 #  in GiB
 }
 
-variable "kubernetes_version" {
-  type    = string
-  default = "1.37"
+variable "eks_num_nodes_desired" {
+  description = "The desired number of worker nodes in EKS cluster."
+  type        = number
+  default     = 1
+}
+
+variable "eks_num_nodes_min" {
+  description = "The minimum number of worker nodes in EKS cluster."
+  type        = number
+  default     = 1
+}
+
+variable "eks_num_nodes_max" {
+  description = "The maximum number of worker nodes in EKS cluster."
+  type        = number
+  default     = 2
 }

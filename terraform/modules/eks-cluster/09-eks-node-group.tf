@@ -1,17 +1,14 @@
 resource "aws_eks_node_group" "eks_worker_nodes" {
   cluster_name    = aws_eks_cluster.main_eks_cluster.name
-  node_group_name = "example-eks-cluster-node-group"
+  node_group_name = "main-eks-cluster-node-group"
   node_role_arn   = aws_iam_role.eks_node_group_role.arn
 
-  subnet_ids = [
-    aws_subnet.private_subnet_1.id,
-    aws_subnet.private_subnet_2.id
-  ]
+  subnet_ids = var.private_subnet_ids
 
   scaling_config {
-    desired_size = 1
-    max_size     = 2
-    min_size     = 1
+    desired_size = var.eks_num_nodes_desired
+    min_size     = var.eks_num_nodes_min
+    max_size     = var.eks_num_nodes_max
   }
 
   # ami_type       = "AL2_x86_64" # Default Amazon Linux 2 EKS AMI
