@@ -13,8 +13,7 @@ output "private_subnets" {
   description = "Map of private subnets and their AZs"
 }
 
-
 output "NAT_instances" {
-  value       = aws_instance.nat_instance
+  value       = aws_instance.nat_instances
   description = "The Network Interface ID of all the NAT Instances."
 }

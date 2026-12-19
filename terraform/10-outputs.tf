@@ -16,6 +16,6 @@ output "private_subnets" {
 }
 
 output "NAT_instances" {
-  value       = module.vpc_network.NAT_instance
+  value       = module.vpc_network.NAT_instances
   description = "The Network Interface ID of all the NAT Instances."
 }

@@ -18,7 +18,7 @@ data "aws_ami" "ubuntu_ami" {
 }
 
 
-resource "aws_instance" "nat_instance" {
+resource "aws_instance" "nat_instances" {
   for_each                    = var.ec2_nat_instance_config
   availability_zone           = each.value.availability_zone
   instance_type               = each.value.instance_type
@@ -43,7 +43,7 @@ resource "aws_instance" "nat_instance" {
 }
 
 resource "aws_eip" "NAT_elastic_IP" {
-  for_each   = aws_instance.nat_instance
+  for_each   = aws_instance.nat_instances
   domain     = "vpc"
   instance   = each.value.id
   depends_on = [aws_internet_gateway.igw_for_main_vpc]
