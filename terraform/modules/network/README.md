@@ -1,6 +1,6 @@
 # Network Module
 
-This module creates a VPC, at least one public subnet and at least one private subnet, and an arbitrary number of NAT Instances in at least one of the public subnets chosen based on the `subnet_index` attribute in `ec2_nat_instance_config`.
+This module creates a VPC, at least one public subnet and at least one private subnet, and at least NAT Instance in at least one of the public subnets chosen based on the `subnet_name` attribute in `ec2_nat_instance_config`.
 
 Example usage:
 
@@ -53,7 +53,7 @@ module "vpc_network_module" {
     nat_instance_1 = {
       instance_type     = "t3a.medium"
       availability_zone = "us-east-1a"
-      subnet_index      = 0
+      subnet_name       = "public_subnet_1"
     }
   }
 }
