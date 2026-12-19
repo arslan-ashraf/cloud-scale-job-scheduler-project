@@ -51,3 +51,15 @@ ec2_nat_instance_config = {
   #   subnet_name       = "public_subnet_2"
   # }
 }
+
+worker_node_instance_type = "t3a.medium" # or t3.medium
+
+node_capacity_type = "ON_DEMAND"
+
+node_disk_size = 20
+
+eks_num_nodes_desired = 1
+
+eks_num_nodes_min = 1
+
+eks_num_nodes_max = 2
