@@ -8,11 +8,6 @@ resource "aws_eks_cluster" "main_eks_cluster" {
     # subnets where EKS control plane ENIs will be placed (should be private)
     subnet_ids = var.private_subnet_ids
 
-    # # security group for the EKS control plane
-    # security_group_ids = [
-    #   data.terraform_remote_state.vpc_network.outputs.eks_cluster_security_group_id
-    # ]
-
     # allow access to private endpoint (inside VPC)
     endpoint_private_access = var.cluster_endpoint_private_access
 
@@ -32,20 +27,7 @@ resource "aws_eks_cluster" "main_eks_cluster" {
     "scheduler"          # Logs for pod scheduling
   ]
 
-  # access_config { ... } block explained:
-  # authentication_mode = "API_AND_CONFIG_MAP"
-  # → This means we can authenticate access to the EKS API Server
-  #   using both methods:
-  #    1. The old way (aws-auth ConfigMap)
-  #    2. The new way (Access Entries API)
-  #
-  # bootstrap_cluster_creator_admin_permissions = true
-  # → This ensures the person who creates the cluster (you, running Terraform)
-  #   automatically gets admin (cluster-admin) access.
-  #   If this was false, no one would have access until it was manually set it up.
-
   access_config {
-    # three options for authentication_mode: CONFIG_MAP, API, API_AND_CONFIG_MAP
     authentication_mode                         = "API_AND_CONFIG_MAP" # 
     bootstrap_cluster_creator_admin_permissions = true
   }
