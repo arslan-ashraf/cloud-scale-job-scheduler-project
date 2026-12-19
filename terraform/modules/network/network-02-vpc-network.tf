@@ -4,7 +4,12 @@ data "aws_availability_zones" "AZs" {
 
 resource "aws_vpc" "main_vpc" {
   cidr_block = var.vpc_config.cidr_block
-  tags       = { Name = var.vpc_config.name }
+
+  # enable both to true to use VPC endpoints
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = { Name = var.vpc_config.name }
 }
 
 resource "aws_internet_gateway" "igw_for_main_vpc" {

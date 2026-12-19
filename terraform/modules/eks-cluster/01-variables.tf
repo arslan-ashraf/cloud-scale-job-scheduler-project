@@ -1,11 +1,9 @@
 variable "vpc_id" {
-  type        = string
-  description = "VPC ID where EKS will be deployed."
+  type    = string
 }
 
 variable "private_subnet_ids" {
-  type        = list(string)
-  description = "Subnet IDs where EKS workers will be deployed."
+  type    = list(string)
 }
 
 variable "aws_region" {
@@ -61,7 +59,7 @@ variable "node_capacity_type" {
 
 # root volume size (GiB) for worker nodes
 variable "node_disk_size" {
-  description = "Minimum required disk size for AL2023_x86_64_STANDARD ami-type for worker nodes"
+  description = "Minimum 20 GiB is required disk size for AL2023_x86_64_STANDARD ami-type for worker nodes"
   type        = number
   default     = 20 #  in GiB
 }
@@ -71,9 +69,8 @@ variable "kubernetes_version" {
   default = "1.36"
 }
 
-# we get database_secrets_arn through manually typed arn:
+# as a security best practice, we get the secret database_secrets_arn manually:
 # "arn:aws:secretsmanager:${local.region}:${local.account_id}:secret:my-secret*"
-# not needed
 # variable "database_secrets_arn" {
 #   type = string
 # }
