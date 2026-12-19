@@ -89,8 +89,8 @@ variable "ec2_nat_instance_config" {
   }
 
   validation {
-    condition     = length(var.ec2_nat_instance_config) == 0
-    error_message = "You can define at least one EC2 NAT instance."
+    condition     = length(var.ec2_nat_instance_config) > 0
+    error_message = "You must define at least one EC2 NAT instance."
   }
 
   validation {
