@@ -3,6 +3,11 @@ output "vpc_id" {
   description = "The ID of the VPC."
 }
 
+output "vpc_cidr_block" {
+  value = aws_vpc.main_vpc.cidr_block
+  description = "VPC cidr block."
+}
+
 output "public_subnets" {
   value       = aws_subnet.public_subnets
   description = "Map of public subnet IDs and their AZs."

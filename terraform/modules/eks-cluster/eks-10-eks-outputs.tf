@@ -41,6 +41,6 @@ output "eks_cluster_certificate_authority_data" {
 }
 
 output "ecr_repo_arn" {
-  value       = aws_ecr_repository.example_repo.arn
+  value       = aws_ecr_repository.main_container_repo.arn
   description = "ECR repo arn to be used in Github Actions role"
 }

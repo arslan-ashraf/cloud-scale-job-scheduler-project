@@ -1,9 +1,10 @@
 module "eks_cluster" {
   source                    = "./modules/eks-cluster"
   eks_cluster_name          = var.eks_cluster_name
-  vpc_id                    = module.vpc_network.outputs.vpc_id
-  private_subnet_ids        = module.vpc_network.outputs.private_subnet_ids
-  private_route_table_ids   = module.vpc_network.outputs.private_route_table_ids
+  vpc_id                    = module.vpc_network.vpc_id
+  vpc_cidr_block            = module.vpc_network.vpc_cidr_block
+  private_subnet_ids        = module.vpc_network.private_subnet_ids
+  private_route_table_ids   = module.vpc_network.private_route_table_ids
   worker_node_instance_type = var.worker_node_instance_type
   node_capacity_type        = var.node_capacity_type
   node_disk_size            = var.node_disk_size

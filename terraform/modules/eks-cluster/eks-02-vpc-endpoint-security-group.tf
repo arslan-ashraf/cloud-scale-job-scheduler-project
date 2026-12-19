@@ -2,7 +2,7 @@
 resource "aws_security_group" "vpc_endpoints_sg" {
   name        = "vpc_endpoints_sg"
   description = "Allow TLS traffic from VPC to Endpoints"
-  vpc_id      = aws_vpc.eks_vpc.id
+  vpc_id      = var.vpc_id
 
   tags = { Name = "eks_vpc_endpoints_sg" }
 }
@@ -11,7 +11,7 @@ resource "aws_vpc_security_group_ingress_rule" "within_vpc_communication" {
   security_group_id = aws_security_group.vpc_endpoints_sg.id
 
   # where the traffic is coming from
-  cidr_ipv4 = aws_vpc.eks_vpc.cidr_block
+  cidr_ipv4 = var.vpc_cidr_block
 
   from_port   = 443
   to_port     = 443
