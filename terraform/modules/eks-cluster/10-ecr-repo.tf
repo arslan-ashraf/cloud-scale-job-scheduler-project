@@ -1,5 +1,5 @@
-resource "aws_ecr_repository" "example_repo" {
-  name                 = "example_repo"
+resource "aws_ecr_repository" "main_container_repo" {
+  name                 = "main_container_repo"
   image_tag_mutability = "MUTABLE"
 
   # encryption_configuration {
@@ -12,8 +12,8 @@ resource "aws_ecr_repository" "example_repo" {
   }
 }
 
-resource "aws_ecr_lifecycle_policy" "example_repo_policy" {
-  repository = aws_ecr_repository.example_repo.name
+resource "aws_ecr_lifecycle_policy" "main_container_repo_policy" {
+  repository = aws_ecr_repository.main_container_repo.name
 
   policy = jsonencode({
     rules = [
