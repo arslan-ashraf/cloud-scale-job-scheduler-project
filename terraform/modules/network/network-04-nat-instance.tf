@@ -22,7 +22,7 @@ resource "aws_instance" "nat_instance" {
   for_each          = var.ec2_nat_instance_config
   availability_zone = each.value.availability_zone
   instance_type     = each.value.instance_type
-  ami               = data.aws_ami.ubuntu_ami
+  ami               = data.aws_ami.ubuntu_ami.id
 
   # element() uses modulo wrap-around (index % length(list)) which prevents
   # out-of-bounds crashes if you create more instances than subnets

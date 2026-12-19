@@ -72,7 +72,7 @@ variable "ec2_nat_instance_config" {
   type = map(object({
     instance_type          = string
     availability_zone      = string
-    subnet_index           = number # number used to pick subnet
+    subnet_name            = string
     key_name               = optional(string)
     associate_public_ip    = optional(bool, false)
     vpc_security_group_ids = optional(list(string), [])
@@ -81,11 +81,12 @@ variable "ec2_nat_instance_config" {
   default = {}
 
   validation {
-    condition = alltrue([
-      for config in values(var.ec2_nat_instance_config)
-      :
-      length(config.availability_zone) == length(distinct(config.availability_zone))
-    ])
+    # condition = alltrue([
+      # for config in values(var.ec2_nat_instance_config)
+      # :
+      # length(config.availability_zone) == length(distinct(config.availability_zone))
+    # ])
+    condition = length(var.ec2_nat_instance_config) == length(distinct([for config in var.ec2_nat_instance_config : config.availability_zone]))
     error_message = "Only one NAT instance can be provisioned in each Availability Zone."
   }
 

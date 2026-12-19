@@ -72,7 +72,7 @@ variable "ec2_nat_instance_config" {
   type = map(object({
     instance_type          = string
     availability_zone      = string
-    subnet_index           = number # number used to pick subnet
+    subnet_name            = string
     key_name               = optional(string)
     associate_public_ip    = optional(bool, false)
     vpc_security_group_ids = optional(list(string), [])
