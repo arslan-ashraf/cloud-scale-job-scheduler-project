@@ -2,14 +2,14 @@
 # NOTE: FOR LEARNING ONLY, WE DON'T USE THIS RESOURCE
 data "aws_eks_addon_version" "pod_identity_agent_default_verison" {
   addon_name         = "eks-pod-identity-agent"
-  kubernetes_version = aws_eks_cluster.example_eks_cluster.version
+  kubernetes_version = aws_eks_cluster.main_eks_cluster.version
 }
 
 
 # get latest pod identity agent version compatible with EKS cluster's version
 data "aws_eks_addon_version" "pod_identity_agent_latest" {
   addon_name         = "eks-pod-identity-agent"
-  kubernetes_version = aws_eks_cluster.example_eks_cluster.version
+  kubernetes_version = aws_eks_cluster.main_eks_cluster.version
   most_recent        = true
 }
 

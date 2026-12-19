@@ -1,4 +1,4 @@
-resource "aws_eks_cluster" "example_eks_cluster" {
+resource "aws_eks_cluster" "main_eks_cluster" {
   name     = var.eks_cluster_name
   version  = var.kubernetes_version
   role_arn = aws_iam_role.eks_cluster_role.arn
@@ -58,5 +58,5 @@ resource "aws_eks_cluster" "example_eks_cluster" {
     aws_iam_role_policy_attachment.eks_vpc_resource_controller_policy
   ]
 
-  tags = { Name = "example_eks_cluster" }
+  tags = { Name = var.eks_cluster_name }
 }

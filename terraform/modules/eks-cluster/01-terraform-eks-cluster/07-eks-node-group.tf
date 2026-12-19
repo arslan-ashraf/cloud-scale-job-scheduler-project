@@ -1,5 +1,5 @@
 resource "aws_eks_node_group" "eks_worker_nodes" {
-  cluster_name    = aws_eks_cluster.example_eks_cluster.name
+  cluster_name    = aws_eks_cluster.main_eks_cluster.name
   node_group_name = "eks-cluster-worker-node-group"
   node_role_arn   = aws_iam_role.eks_node_group_role.arn
 
