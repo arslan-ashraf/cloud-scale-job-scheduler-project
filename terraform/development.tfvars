@@ -36,7 +36,7 @@ private_subnet_config = {
 }
 
 
-nat_instance_count = 2
+nat_instance_count = 1
 
 ec2_nat_instance_config = {
   nat_instance_1 = {
@@ -45,9 +45,9 @@ ec2_nat_instance_config = {
     subnet_name       = "public_subnet_1"
   }
 
-  nat_instance_2 = {
-    instance_type     = "t3a.medium"
-    availability_zone = "us-east-1b"
-    subnet_name       = "public_subnet_2"
-  }
+  # nat_instance_2 = {
+  #   instance_type     = "t3a.medium"
+  #   availability_zone = "us-east-1b"
+  #   subnet_name       = "public_subnet_2"
+  # }
 }
