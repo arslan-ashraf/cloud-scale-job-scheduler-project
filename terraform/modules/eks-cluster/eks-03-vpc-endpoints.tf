@@ -38,5 +38,5 @@ resource "aws_vpc_endpoint" "interface_endpoints" {
   vpc_endpoint_type   = "Interface"
   private_dns_enabled = true
   security_group_ids  = [aws_security_group.vpc_endpoints_sg.id]
-  subnet_ids = var.private_subnet_ids
+  subnet_ids          = var.private_subnet_ids
 }
