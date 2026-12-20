@@ -9,11 +9,11 @@ resource "helm_release" "karpenter" {
   set = [
     {
       name  = "settings.clusterName"
-      value = local.eks_cluster_name
+      value = var.eks_cluster_name
     },
     {
       name  = "settings.clusterEndpoint"
-      value = local.eks_cluster_endpoint
+      value = var.eks_cluster_endpoint
     },
     {
       name  = "serviceAccount.create"
