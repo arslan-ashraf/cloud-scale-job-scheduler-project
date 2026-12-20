@@ -58,15 +58,16 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
         }
       }
 
-      # cluster wide max scaling limit in vCPUs
+      # cluster wide maximum number of vCPUs that can be provisioned
+      # by Karpenter
       limits = {
         cpu = var.cluster_wide_num_vCPUS_max_limit
       }
 
       disruption = {
-        consolidationPolicy = "WhenEmptyOrUnderutilized"
+        consolidationPolicy = var.karpenter_consolidation_policy
         # how long to wait before terminating instances
-        consolidateAfter = "30s"
+        consolidateAfter = var.karpenter_consolidate_after
       }
     }
   }
