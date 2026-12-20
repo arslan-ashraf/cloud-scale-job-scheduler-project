@@ -42,7 +42,7 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
             {
               key      = "karpenter.k8s.aws/instance-family"
               operator = "In"
-              values   = var.on_demand_nodepool_instance_familes
+              values   = var.on_demand_nodepool_instance_families
             },
             {
               key      = "karpenter.k8s.aws/instance-size"
