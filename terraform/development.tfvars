@@ -63,3 +63,5 @@ eks_num_nodes_desired = 1
 eks_num_nodes_min = 1
 
 eks_num_nodes_max = 2
+
+karpenter_version = "1.15.5"
