@@ -1,10 +1,10 @@
-resource "kubernetes_manifest" "jobs_scheduler_ec2_nodeclass" {
+resource "kubernetes_manifest" "main_ec2_nodeclass" {
   manifest = {
     apiVersion = "karpenter.k8s.aws/v1"
     kind       = "EC2NodeClass"
 
     metadata = {
-      name = "jobs-scheduler-ec2-nodeclass"
+      name = "main-ec2-nodeclass"
     }
 
     spec = {
@@ -22,7 +22,7 @@ resource "kubernetes_manifest" "jobs_scheduler_ec2_nodeclass" {
         {
           tags = {
             "kubernetes.io/cluster/${var.eks_cluster_name}" = "owned"
-            "kubernetes.io/role/elb"                          = "1"
+            "kubernetes.io/role/elb"                        = "1"
           }
         }
       ]
