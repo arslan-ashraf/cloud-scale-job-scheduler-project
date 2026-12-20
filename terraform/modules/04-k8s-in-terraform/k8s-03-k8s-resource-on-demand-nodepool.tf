@@ -1,6 +1,6 @@
 resource "kubernetes_manifest" "on_demand_nodepool" {
   depends_on = [
-    kubernetes_manifest.example_ec2_nodeclass
+    kubernetes_manifest.jobs_scheduler_ec2_nodeclass
   ]
 
   manifest = {
@@ -17,7 +17,7 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
           nodeClassRef = {
             group = "karpenter.k8s.aws"
             kind  = "EC2NodeClass"
-            name  = "example-ec2-nodeclass"
+            name  = "jobs-scheduler-ec2-nodeclass"
           }
 
           taints        = []

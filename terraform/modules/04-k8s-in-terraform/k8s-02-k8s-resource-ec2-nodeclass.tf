@@ -1,10 +1,10 @@
-resource "kubernetes_manifest" "example_ec2_nodeclass" {
+resource "kubernetes_manifest" "jobs_scheduler_ec2_nodeclass" {
   manifest = {
     apiVersion = "karpenter.k8s.aws/v1"
     kind       = "EC2NodeClass"
 
     metadata = {
-      name = "example-ec2-nodeclass"
+      name = "jobs-scheduler-ec2-nodeclass"
     }
 
     spec = {
@@ -16,12 +16,12 @@ resource "kubernetes_manifest" "example_ec2_nodeclass" {
         }
       ]
 
-      role = local.karpenter_node_role_arn
+      role = var.karpenter_node_role_arn
 
       subnetSelectorTerms = [
         {
           tags = {
-            "kubernetes.io/cluster/${local.eks_cluster_name}" = "owned"
+            "kubernetes.io/cluster/${var.eks_cluster_name}" = "owned"
             "kubernetes.io/role/elb"                          = "1"
           }
         }
@@ -30,13 +30,13 @@ resource "kubernetes_manifest" "example_ec2_nodeclass" {
       securityGroupSelectorTerms = [
         {
           tags = {
-            "kubernetes.io/cluster/${local.eks_cluster_name}" = "owned"
+            "kubernetes.io/cluster/${var.eks_cluster_name}" = "owned"
           }
         }
       ]
 
       tags = {
-        "karpenter.sh/discovery" = local.eks_cluster_name
+        "karpenter.sh/discovery" = var.eks_cluster_name
       }
 
       blockDeviceMappings = [
