@@ -14,6 +14,7 @@ variable "eks_cluster_certificate_authority_data" {
 variable "karpenter_version" {
   type = string
   default = "1.8.2"
+  description = "Karpenter version to be installed."
 }
 
 variable "karpenter_namespace" {
