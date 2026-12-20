@@ -60,7 +60,7 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
 
       # cluster wide max scaling limit in vCPUs
       limits = {
-        cpu = "50"
+        cpu = var.cluster_wide_num_vCPUS_max_limit
       }
 
       disruption = {

@@ -32,3 +32,9 @@ variable "nodepool_availability_zones" {
   default = ["us-east-1a", "us-east-1b"]
   description = "The AZs in which Karpenter will provision nodepool EC2 instances."
 }
+
+variable "on_demand_nodepool_instance_families" {
+  type = string
+  default = "50"
+  description = "The maximum number of vCPUs that can be provisioned by Karpenter, e.g. t3.medium is 4 vCPUs."
+}
