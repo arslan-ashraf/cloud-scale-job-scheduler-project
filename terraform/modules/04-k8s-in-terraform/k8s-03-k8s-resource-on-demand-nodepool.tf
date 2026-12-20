@@ -47,12 +47,12 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
             {
               key      = "karpenter.k8s.aws/instance-size"
               operator = "In"
-              values   = ["micro", "small", "medium"]
+              values   = var.on_demand_nodepool_instance_sizes
             },
             {
               key      = "topology.kubernetes.io/zone"
               operator = "In"
-              values   = ["us-east-1a", "us-east-1b"]
+              values   = var.nodepool_availability_zones
             }
           ]
         }
