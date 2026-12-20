@@ -4,7 +4,7 @@ output "vpc_id" {
 }
 
 output "vpc_cidr_block" {
-  value = aws_vpc.main_vpc.cidr_block
+  value       = aws_vpc.main_vpc.cidr_block
   description = "VPC cidr block."
 }
 

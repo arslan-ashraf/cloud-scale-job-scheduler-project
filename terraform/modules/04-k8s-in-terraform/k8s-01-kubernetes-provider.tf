@@ -2,12 +2,12 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.55.0"
+      version = "~> 6.73.0"
     }
 
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 3.2.0"
+      version = "~> 3.6.0"
     }
 
   }
@@ -18,7 +18,7 @@ provider "aws" {
 }
 
 data "aws_eks_cluster_auth" "cluster" {
-  name = local.eks_cluster_name
+  name = var.eks_cluster_name
 }
 
 
@@ -27,7 +27,7 @@ data "aws_eks_cluster_auth" "cluster" {
 # of yaml files, this is only a best practice when Terraform results
 # need to be dynamically injected into a Kubernetes resource
 provider "kubernetes" {
-  host                   = local.eks_cluster_endpoint
-  cluster_ca_certificate = base64decode(local.certificate_authority)
+  host                   = var.eks_cluster_endpoint
+  cluster_ca_certificate = base64decode(var.eks_cluster_certificate_authority_data)
   token                  = data.aws_eks_cluster_auth.cluster.token
 }

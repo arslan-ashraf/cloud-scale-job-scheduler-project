@@ -6,5 +6,5 @@ output "helm_karpenter_metadata" {
 
 output "karpenter_node_role_arn" {
   value       = aws_iam_role.karpenter_node_role.arn
-  description = "karpenter node role ARN"
+  description = "Karpenter node role ARN"
 }
