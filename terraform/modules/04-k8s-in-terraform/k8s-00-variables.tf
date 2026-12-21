@@ -45,8 +45,8 @@ variable "karpenter_consolidation_policy" {
   description = "The policy that Karpenter uses to determine when to scale down, requires time in seconds."
 }
 
-variable "karpenter_consolidate_after" {
+variable "karpenter_consolidate_after_in_seconds" {
   type        = string
   default     = "30s"
-  description = "The amount of time that Karpenter waits when its consolidation policy kicks in and stays breached."
+  description = "The amount of time in seconds that Karpenter waits when its consolidation policy kicks in and stays breached."
 }

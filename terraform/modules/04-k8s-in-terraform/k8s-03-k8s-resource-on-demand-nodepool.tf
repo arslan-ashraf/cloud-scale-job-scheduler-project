@@ -67,7 +67,7 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
       disruption = {
         consolidationPolicy = var.karpenter_consolidation_policy
         # how long to wait before terminating instances
-        consolidateAfter = var.karpenter_consolidate_after
+        consolidateAfter = var.karpenter_consolidate_after_in_seconds
       }
     }
   }

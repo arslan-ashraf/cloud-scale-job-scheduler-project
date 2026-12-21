@@ -65,3 +65,7 @@ eks_num_nodes_min = 1
 eks_num_nodes_max = 2
 
 karpenter_version = "1.15.5"
+
+karpenter_consolidation_policy = "WhenEmptyOrUnderutilized"
+
+karpenter_consolidate_after_in_seconds = "30s"
