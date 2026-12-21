@@ -1,4 +1,6 @@
-#!/bin/bash
+#!/usr/bin/bash
+
+# #!/bin/bash
 
 set -eou
 
@@ -16,13 +18,13 @@ echo "Deploying infrastructure for $ENVIRONMENT"
 terraform apply \
     -var-file="$TFVARS" \
     -var="deployment_phase=eks" \
-    -auto-approve
+#     -auto-approve
 
-echo "Deploying Kubernetes resources for $ENVIRONMENT"
+# echo "Deploying Kubernetes resources for $ENVIRONMENT"
 
-terraform apply \
-    -var-file="$TFVARS" \
-    -var="deployment_phase=k8s-resource" \
-    -auto-approve
+# terraform apply \
+#     -var-file="$TFVARS" \
+#     -var="deployment_phase=k8s-resource" \
+#     -auto-approve
 
-echo "Deployment completed!"
+# echo "Deployment completed!"
