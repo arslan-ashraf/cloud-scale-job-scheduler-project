@@ -50,9 +50,7 @@ provider "kubernetes" {
   )
 
   cluster_ca_certificate = try(
-    base64decode(
-      data.aws_eks_cluster.main[0].certificate_authority[0].data
-    ),
+    base64decode(data.aws_eks_cluster.main[0].certificate_authority[0].data),
     null
   )
 
