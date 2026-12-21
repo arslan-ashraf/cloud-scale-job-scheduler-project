@@ -1,4 +1,6 @@
 resource "kubernetes_manifest" "main_ec2_nodeclass" {
+  count = var.deployment_phase == "k8s-resource" ? 1 : 0
+
   manifest = {
     apiVersion = "karpenter.k8s.aws/v1"
     kind       = "EC2NodeClass"

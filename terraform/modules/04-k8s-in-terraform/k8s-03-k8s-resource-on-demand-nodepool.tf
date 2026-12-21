@@ -1,4 +1,6 @@
 resource "kubernetes_manifest" "on_demand_nodepool" {
+  count = var.deployment_phase == "k8s-resource" ? 1 : 0
+
   depends_on = [
     kubernetes_manifest.main_ec2_nodeclass
   ]

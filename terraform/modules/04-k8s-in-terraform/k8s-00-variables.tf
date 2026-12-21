@@ -50,3 +50,9 @@ variable "karpenter_consolidate_after_in_seconds" {
   default     = "30s"
   description = "The amount of time in seconds that Karpenter waits when its consolidation policy kicks in and stays breached."
 }
+
+variable "deployment_phase" {
+  type        = string
+  default     = "eks"  # eks or k8s-resource
+  description = "This variable determines the order in which to run the Terraform config"
+}
