@@ -18,7 +18,7 @@ echo "Deploying infrastructure for $ENVIRONMENT"
 terraform apply \
     -var-file="$TFVARS" \
     -var="deployment_phase=eks" \
-#     -auto-approve
+    -auto-approve
 
 # echo "Deploying Kubernetes resources for $ENVIRONMENT"
 
