@@ -1,6 +1,4 @@
 resource "kubernetes_manifest" "on_demand_nodepool" {
-  count = var.deployment_phase == "k8s-resource" ? 1 : 0
-
   depends_on = [
     kubernetes_manifest.main_ec2_nodeclass
   ]
@@ -67,6 +65,7 @@ resource "kubernetes_manifest" "on_demand_nodepool" {
       }
 
       disruption = {
+        # scale down policy
         consolidationPolicy = var.karpenter_consolidation_policy
         # how long to wait before terminating instances
         consolidateAfter = var.karpenter_consolidate_after_in_seconds
