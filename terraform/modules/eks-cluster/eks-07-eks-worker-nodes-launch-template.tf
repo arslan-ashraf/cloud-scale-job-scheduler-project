@@ -53,7 +53,7 @@ resource "aws_launch_template" "eks_worker_nodes_config" {
 
   tag_specifications {
     resource_type = "instance"
-    tags          = { Name = "eks_worker_nodes" }
+    tags          = { Name = "eks_worker_node" }
   }
 
   lifecycle {
