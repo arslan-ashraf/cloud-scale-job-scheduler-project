@@ -22,7 +22,7 @@ resource "kubernetes_manifest" "main_ec2_nodeclass" {
         {
           tags = {
             "kubernetes.io/cluster/${local.eks_cluster_name}" = "owned"
-            "kubernetes.io/role/elb"                        = "1"
+            "kubernetes.io/role/elb"                          = "1"
           }
         }
       ]
