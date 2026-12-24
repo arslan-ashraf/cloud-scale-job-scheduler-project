@@ -2,7 +2,7 @@ data "terraform_remote_state" "karpenter" {
   backend = "local"
 
   config = {
-    path = "${path.module}/../02-terraform-karpenter/terraform.tfstate"
+    path = "${path.module}/../karpenter/terraform.tfstate"
   }
 }
 
