@@ -15,7 +15,7 @@ fi
 
 echo "Deploying infrastructure for $ENVIRONMENT"
 
-terraform apply \
+terraform destroy \
     -var-file="$TFVARS" \
     -var="deployment_phase=eks" \
     -auto-approve
