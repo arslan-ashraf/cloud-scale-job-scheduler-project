@@ -1,8 +1,14 @@
+variable "karpenter_version" {
+  type        = string
+  default     = "1.8.2"
+  description = "Karpenter version to be installed."
+}
+
 resource "helm_release" "karpenter" {
   name             = "karpenter"
   repository       = "oci://public.ecr.aws/karpenter"
   chart            = "karpenter"
-  version          = "1.8.2"
+  version          = var.karpenter_version
   namespace        = "kube-system"
   create_namespace = false
 
