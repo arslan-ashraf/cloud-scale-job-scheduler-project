@@ -1,14 +1,8 @@
-variable "karpenter_version" {
-  type        = string
-  default     = "1.8.2"
-  description = "Karpenter version to be installed."
-}
-
 resource "helm_release" "karpenter" {
   name             = "karpenter"
   repository       = "oci://public.ecr.aws/karpenter"
   chart            = "karpenter"
-  version          = var.karpenter_version
+  version          = "1.8.2"
   namespace        = "kube-system"
   create_namespace = false
 
@@ -20,6 +14,10 @@ resource "helm_release" "karpenter" {
     {
       name  = "settings.clusterEndpoint"
       value = local.eks_cluster_endpoint
+    },
+    {
+      name  = "settings.interruptionQueue"
+      value = aws_sqs_queue.karpenter_ec2_spot_interruption_queue.name
     },
     {
       name  = "serviceAccount.create"
