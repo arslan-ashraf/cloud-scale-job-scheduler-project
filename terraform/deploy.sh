@@ -21,10 +21,13 @@ terraform -chdir=eks-cluster init
 #     -var-file="$TFVARS" \
     # -auto-approve
 
-# echo "Deploying Kubernetes resources for $ENVIRONMENT"
+
+terraform -chdir=karpenter init
 
 # terraform apply \
 #     -var-file="$TFVARS" \
 #     -auto-approve
+
+terraform -chdir=kubernetes-in-terraform init
 
 # echo "Deployment completed!"
