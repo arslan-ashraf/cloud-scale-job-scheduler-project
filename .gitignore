@@ -1,4 +1,10 @@
 /application/01-jobs-scheduler-service/node_modules
 
-/terraform/.terraform*
-/terraform/terraform*
+/terraform/eks-cluster/.terraform*
+/terraform/eks-cluster/terraform*
+
+/terraform/karpenter/.terraform*
+/terraform/karpenter/terraform*
+
+/terraform/kubernetes-in-terraform/.terraform*
+/terraform/kubernetes-in-terraform/terraform*
