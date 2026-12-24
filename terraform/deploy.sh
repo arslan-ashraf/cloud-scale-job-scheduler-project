@@ -17,24 +17,24 @@ echo "Deploying infrastructure for $ENVIRONMENT"
 
 # terraform -chdir=eks-cluster init
 
-terraform -chdir=eks-cluster apply \
+terraform -chdir=eks-cluster destroy \
     -var-file="../$TFVARS" \
     -compact-warnings      \
     -auto-approve
 
 
-# terraform -chdir=karpenter init
+# # terraform -chdir=karpenter init
 
-terraform -chdir=karpenter apply \
-    -var-file="../$TFVARS" \
-    -compact-warnings      \
-    -auto-approve
+# terraform -chdir=karpenter apply \
+#     -var-file="../$TFVARS" \
+#     -compact-warnings      \
+#     -auto-approve
 
 # terraform -chdir=kubernetes-in-terraform init
 
 # terraform -chdir=kubernetes-in-terraform apply \
-    # -var-file="../$TFVARS" \
-    # -compact-warnings      \
+#     -var-file="../$TFVARS" \
+#     -compact-warnings      \
 #     -auto-approve
 
 # echo "Deployment completed!"
