@@ -42,31 +42,33 @@ resource "kubernetes_manifest" "spot_nodepool" {
             {
               key      = "karpenter.k8s.aws/instance-family"
               operator = "In"
-              values   = ["t3", "t3a", "t2", "c5", "c5a", "c6a", "c6i", "c7i", "c7g", "m7i"]
+              values   = var.spot_nodepool_instance_families
             },
             {
               key      = "karpenter.k8s.aws/instance-size"
               operator = "In"
-              values   = 
+              values   = var.spot_nodepool_instance_sizes
             },
             {
               key      = "topology.kubernetes.io/zone"
               operator = "In"
-              values   = ["us-east-1a", "us-east-1b"]
+              values   = var.nodepool_availability_zones
             }
           ]
         }
       }
 
-      # cluster wide max scaling limit in vCPUs
+      # cluster wide maximum number of vCPUs that can be provisioned
+      # by Karpenter
       limits = {
         cpu = var.cluster_wide_num_vCPUS_max_limit
       }
 
       disruption = {
-        consolidationPolicy = "WhenEmptyOrUnderutilized"
+        # scale down policy
+        consolidationPolicy = var.karpenter_consolidation_policy
         # how long to wait before terminating instances
-        consolidateAfter = "30s"
+        consolidateAfter = var.karpenter_consolidate_after_in_seconds
 
         budgets = [
           {

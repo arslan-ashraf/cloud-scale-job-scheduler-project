@@ -12,7 +12,7 @@ variable "on_demand_nodepool_instance_sizes" {
 
 variable "spot_nodepool_instance_families" {
   type        = list(string)
-  default     = ["t2", "t3", "t3a"]
+  default     = ["t3", "t3a", "t2", "c5", "c5a", "c6a", "c6i", "c7i", "c7g", "m7i"]
   description = "The EC2 instance families which Karpenter can provision for the spot nodepool."
 }
 
