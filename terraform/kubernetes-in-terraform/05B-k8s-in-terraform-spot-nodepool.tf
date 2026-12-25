@@ -47,7 +47,7 @@ resource "kubernetes_manifest" "spot_nodepool" {
             {
               key      = "karpenter.k8s.aws/instance-size"
               operator = "In"
-              values   = ["micro", "small", "medium", "large"]
+              values   = 
             },
             {
               key      = "topology.kubernetes.io/zone"

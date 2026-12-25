@@ -10,6 +10,18 @@ variable "on_demand_nodepool_instance_sizes" {
   description = "The EC2 instance sizes which Karpenter can provision for the on-demand nodepool."
 }
 
+variable "spot_nodepool_instance_families" {
+  type        = list(string)
+  default     = ["t2", "t3", "t3a"]
+  description = "The EC2 instance families which Karpenter can provision for the spot nodepool."
+}
+
+variable "spot_nodepool_instance_sizes" {
+  type        = list(string)
+  default     = ["micro", "small", "medium", "large"]
+  description = "The EC2 instance sizes which Karpenter can provision for the spot nodepool."
+}
+
 variable "nodepool_availability_zones" {
   type        = list(string)
   default     = ["us-east-1a", "us-east-1b"]
