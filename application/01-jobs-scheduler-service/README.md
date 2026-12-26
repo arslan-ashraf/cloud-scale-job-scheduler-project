@@ -1,6 +1,6 @@
-# Jobs Scheduler MVP
+# Taskflow — Job Scheduler MVP
 
-A small Node.js + Express + EJS job scheduler with a responsive dashboard and JSON API.
+A small Node.js + Express + EJS job scheduler with a responsive dashboard and JSON API. Jobs and schedules are held in memory, so all data disappears when the process restarts. The executor is intentionally a demo that waits briefly and returns the job message; replace it with your real task handler.
 
 ## Run locally
 
@@ -34,12 +34,6 @@ To run application:
 npm start
 ```
 
-Dockerize the app:
-
-```bash
-docker compose up --build -d
-```
-
 Open http://localhost:3000.
 
 ## API
@@ -49,27 +43,23 @@ Open http://localhost:3000.
 ```bash
 curl -X POST http://localhost:3000/api/jobs \
   -H 'Content-Type: application/json' \
-  -d '{"name":"Send report", "payload":{"message":"Report generated"}}'
+  -d '{"name":"Send report","payload":{"message":"Report generated"}}'
 ```
 
 ### Schedule a one-time job
 
 Send an ISO-8601 `runAt` timestamp in the future:
 
-```bash
-curl -X POST http://localhost:3000/api/jobs \
-  -H 'Content-Type: application/json' \
-  -d {"name":"Run later", "payload":{"message":"Hello"}, "runAt":"2027-01-01T12:00:00.000Z"}
+```json
+{"name":"Run later","runAt":"2027-01-01T12:00:00.000Z","payload":{"message":"Hello"}}
 ```
 
 ### Create a recurring job
 
 Uses standard 5-field cron syntax (server local time):
 
-```bash
-curl -X POST http://localhost:3000/api/jobs \
-  -H 'Content-Type: application/json' \
-  -d {"name":"Periodic check", "payload":{"message":"Check complete"}," cronExpression":"*/5 * * * *"}
+```json
+{"name":"Periodic check","cronExpression":"*/5 * * * *","payload":{"message":"Check complete"}}
 ```
 
 ### List jobs
@@ -84,9 +74,11 @@ curl -X POST http://localhost:3000/api/jobs \
 
 `DELETE /api/jobs/:id`
 
-## Limitations
+## MVP limitations
 
-- No authentication or authorization
-- In-memory data only, restart loses all jobs and schedules
-- The demo executor does not execute any code or external work
-- Recurring schedules create a separate history record for each run. Deleting the parent schedule stops future runs but run-history records remain
+- No authentication or authorization, as requested. Do not expose publicly without adding access controls.
+- In-memory data is not durable; restart loses all jobs and schedules.
+- The demo executor does not execute arbitrary code or external work.
+- Long one-time delays beyond Node's maximum timeout are not robustly handled; production scheduling needs durable storage and a worker/queue architecture.
+- Recurring schedules create a separate history record for each run. Deleting the parent schedule stops future runs; run-history records remain.
+- This is a single-process MVP, not a production-grade distributed scheduler.
