@@ -127,6 +127,7 @@ const securityHeaders = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Content-Security-Policy': "default-src 'self'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'sha256-UAFT5P/dkbsBYVdN+BK9+F4bQ338VXiQWxHHrZIZSFE='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;"
 };
 
 
