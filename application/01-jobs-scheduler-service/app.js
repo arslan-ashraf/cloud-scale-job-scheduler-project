@@ -115,9 +115,12 @@ export function createJob({ name, payload = {}, runAt, cronExpression }){
   return job;
 }
 
-app.get('/', (_req, res) => res.render('index', { 
-  jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
-}));
+app.get('/', (_req, res) => {
+  console.log("GET: home page")
+  res.render('index', { 
+    jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
+  })
+});
 
 app.get('/api/jobs', (_req, res) => {
   res.json([...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(publicJob));
