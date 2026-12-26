@@ -117,29 +117,29 @@ export function createJob({ name, payload = {}, runAt, cronExpression }){
 
 
 
-app.get('/', (_req, res) => res.render('index', { 
-  jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
-}));
+// app.get('/', (_req, res) => res.render('index', { 
+//   jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
+// }));
 
 
-// const securityHeaders = {
-//   'X-Content-Type-Options': 'nosniff',
-//   'X-Frame-Options': 'DENY',
-//   'Referrer-Policy': 'strict-origin-when-cross-origin',
-//   'Content-Security-Policy': "default-src 'self'",
-// };
+const securityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Content-Security-Policy': "default-src 'self'",
+};
 
 
-// app.get('/', (_req, res) => {
+app.get('/', (_req, res) => {
 
-//   for (const [header, value] of Object.entries(securityHeaders)) {
-//     res.setHeader(header, value);
-//   }
+  for (const [header, value] of Object.entries(securityHeaders)) {
+    res.setHeader(header, value);
+  }
   
-//   res.render('index', { 
-//     jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
-//   })
-// });
+  res.render('index', { 
+    jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
+  })
+});
 
 app.get('/api/jobs', (_req, res) => {
   res.json([...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(publicJob));
