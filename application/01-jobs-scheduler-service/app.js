@@ -115,8 +115,22 @@ export function createJob({ name, payload = {}, runAt, cronExpression }){
   return job;
 }
 
+
+const securityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Content-Security-Policy': "default-src 'self'",
+};
+
 app.get('/', (_req, res) => {
   console.log("GET: home page")
+
+  # secure headers
+  for (const [header, value] of Object.entries(securityHeaders)) {
+    res.setHeader(header, value);
+  }
+
   res.render('index', { 
     jobs: [...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) 
   })
