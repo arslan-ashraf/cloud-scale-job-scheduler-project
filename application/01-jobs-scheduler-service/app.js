@@ -126,8 +126,7 @@ const securityHeaders = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Content-Security-Policy': "default-src 'self'",
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'sha256-UAFT5P/dkbsBYVdN+BK9+F4bQ338VXiQWxHHrZIZSFE='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'sha256-UAFT5P/dkbsBYVdN+BK9+F4bQ338VXiQWxHHrZIZSFE='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;",
 };
 
 
@@ -143,11 +142,20 @@ app.get('/', (_req, res) => {
 });
 
 app.get('/api/jobs', (_req, res) => {
+
+  for (const [header, value] of Object.entries(securityHeaders)) {
+    res.setHeader(header, value);
+  }
+
   res.json([...jobs.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(publicJob));
 });
 
 app.post('/api/jobs', (req, res) => {
   const { name, payload, runAt, cronExpression } = req.body || {};
+
+  for (const [header, value] of Object.entries(securityHeaders)) {
+    res.setHeader(header, value);
+  }
 
   if (runAt && cronExpression){
     return res.status(400).json({ error: 'Choose either runAt or cronExpression, not both.' });
@@ -173,6 +181,11 @@ app.get('/api/jobs/:id', (req, res) => {
 });
 
 app.delete('/api/jobs/:id', (req, res) => {
+
+  for (const [header, value] of Object.entries(securityHeaders)) {
+    res.setHeader(header, value);
+  }
+  
   const job = jobs.get(req.params.id);
   if (!job) return res.status(404).json({ error: 'Job not found.' });
   schedules.get(job.id)?.stop();
