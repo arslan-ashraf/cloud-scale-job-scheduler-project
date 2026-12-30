@@ -1,13 +1,36 @@
 #!/usr/bin/bash
 
-cd 01-terraform-vpc-network
+# #!/bin/bash
 
-terraform init
+ENVIRONMENT=${1:-development}
 
-terraform apply -auto-approve
+TFVARS="${ENVIRONMENT}.tfvars"
 
-cd ../02-terraform-eks-cluster
+if [ ! -f "$TFVARS" ]; then
+    echo "Environment file not found: $TFVARS"
+    exit 1
+fi
 
-terraform init
+echo "Deploying infrastructure for $ENVIRONMENT"
 
-terraform apply -auto-approve
+# terraform -chdir=eks-cluster init
+
+# terraform -chdir=eks-cluster apply \
+#     -var-file="../$TFVARS" \
+#     -compact-warnings      \
+#     -auto-approve
+
+
+# # terraform -chdir=karpenter init
+
+# terraform -chdir=karpenter apply \
+#     -var-file="../$TFVARS" \
+#     -compact-warnings      \
+#     -auto-approve
+
+# terraform -chdir=kubernetes-in-terraform init
+
+# terraform -chdir=kubernetes-in-terraform apply \
+#     -var-file="../$TFVARS" \
+#     -compact-warnings      \
+#     -auto-approve

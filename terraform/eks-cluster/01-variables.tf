@@ -147,7 +147,6 @@ variable "cluster_endpoint_public_access_cidrs" {
   default = ["0.0.0.0/0"]
 }
 
-
 variable "kubernetes_version" {
   type    = string
   default = "1.37"

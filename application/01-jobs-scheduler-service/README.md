@@ -82,3 +82,16 @@ Uses standard 5-field cron syntax (server local time):
 - Long one-time delays beyond Node's maximum timeout are not robustly handled; production scheduling needs durable storage and a worker/queue architecture.
 - Recurring schedules create a separate history record for each run. Deleting the parent schedule stops future runs; run-history records remain.
 - This is a single-process MVP, not a production-grade distributed scheduler.
+
+
+# Best Practices When Writing from Database to Queue
+
+1. Reliability: Never lose a record, even if the process crashes.
+
+2. Consistency: Don't delete a database record unless its message has been durably published.
+
+3. Throughput: Avoid unnecessary database queries and network round trips.
+
+4. Backpressure: Don't read data faster than the message queue can accept it.
+
+5. Scalability: Be able to process large tables without exhausting memory.
